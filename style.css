@@ -250,3 +250,10 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .finale .summary h3{font-size:15px;margin:0 0 8px}
 .cites{margin:0;padding-left:22px;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:#4B5B84}
 .cites i{font-style:italic}
+
+/* last page colours: orange titles, blue text */
+.finale .summary .otitle{color:#EE7A45;font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0 0 10px}
+.finale .summary .otitle + .cites{margin-top:2px}
+.finale .sum{color:#1E4C96 !important;font-size:17px !important;line-height:1.65 !important}
+.finale .sum b{color:#1E4C96;font-weight:800}
+.finale .cites{color:#1E4C96}
