@@ -7,7 +7,7 @@ html,body{margin:0}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;
   background:linear-gradient(180deg,var(--sky-top),var(--sky-bot) 70%,#D9EAF7)}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-#scroller{height:1100vh}
+#scroller{height:1250vh}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
 .tag{background:rgba(255,255,255,.92);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap;
   box-shadow:0 4px 12px rgba(20,39,94,.14);transition:opacity .4s}
@@ -257,3 +257,20 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .finale .sum{color:#1E4C96 !important;font-size:17px !important;line-height:1.65 !important}
 .finale .sum b{color:#1E4C96;font-weight:800}
 .finale .cites{color:#1E4C96}
+
+/* epilogue: the water this website used */
+.epilogue{left:40px;top:96px;width:min(460px,calc(100% - 32px))}
+.epiCard{position:relative;z-index:2;width:100%;box-sizing:border-box;background:rgba(255,255,255,.95);border-radius:22px;padding:26px 30px;box-shadow:0 18px 50px rgba(20,39,94,.18);text-align:center}
+.epiKick{color:#EE7A45;font-weight:800;font-size:15px;margin-bottom:6px}
+.epiNum{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-1px;color:#1E4C96;line-height:1.1}
+.epiNum b{font-size:clamp(56px,7vw,92px);letter-spacing:-3px;display:block;color:#14275E}
+.epiLine{font-size:16px !important;color:#1E4C96 !important;margin:10px auto 8px !important;max-width:560px}
+.epiSplit{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#1E4C96;margin-bottom:10px}
+.epiSplit .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.epiSplit .sw.site{background:#4FA3E3}.epiSplit .sw.plant{background:#9AA9C8}
+.epiPicto{justify-content:center;margin:0 auto}
+.epiPicto.picto.big i{width:13px;height:28px}
+.epiNote{font-size:12px !important;color:#4B5B84 !important;margin:10px auto 0 !important;max-width:560px}
+.rainWide{left:4%;right:4%;top:0;height:100vh;z-index:1}
+.rainWide i{width:16px;height:34px}
+@media (max-width:760px){.epilogue{left:16px;top:70px}}

@@ -92,10 +92,10 @@ export function rank() {
 }
 
 /* ---------- bottle rain for the world chapter ---------- */
-export function startRain(el) {
+export function startRain(el, every = 520) {
   let last = 0;
   return (t, on) => {
-    if (!on || t - last < 520) return; last = t;          // 1 falling bottle ≈ 10 real bottles at ~18 bottles/s
+    if (!on || t - last < every) return; last = t;          // 1 falling bottle ≈ 10 real bottles at ~18 bottles/s
     const b = document.createElement('i'); b.innerHTML = ICON.bottle(1);
     b.style.left = (8 + Math.random() * 84) + '%'; b.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
     el.appendChild(b); setTimeout(() => b.remove(), 3200);

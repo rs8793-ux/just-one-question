@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=19">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -31,7 +31,7 @@
 
 <div class="rail" aria-hidden="true">
   <i data-p="0.25" data-l="Power"></i><i data-p="0.36" data-l="Heat"></i><i data-p="0.47" data-l="Cooling"></i>
-  <i data-p="0.59" data-l="Water"></i><i data-p="0.69" data-l="Next door"></i><i data-p="0.745" data-l="The tap"></i><i data-p="0.83" data-l="World"></i><i data-p="0.95" data-l="Answer"></i>
+  <i data-p="0.59" data-l="Water"></i><i data-p="0.69" data-l="Next door"></i><i data-p="0.745" data-l="The tap"></i><i data-p="0.83" data-l="World"></i><i data-p="0.95" data-l="Answer"></i><i data-p="1.1" data-l="This website"></i>
 </div>
 
 
@@ -173,7 +173,18 @@
   </article>
 </section>
 
+<section class="step epilogue" data-a="1.035" data-b="1.2">
+  <div class="epiCard">
+    <div class="epiKick">One more question: what did this website cost?</div>
+    <div class="epiNum"><b id="epiCount">0</b> bottles of water</div>
+    <p class="epiLine">Making this website took about <b>830 AI requests</b> and <b>9 kWh</b> of electricity, enough to keep a LED bulb on for 1,000 hours.</p>
+    <div class="epiSplit"><span><i class="sw site"></i>17 bottles at data centers</span><span><i class="sw plant"></i>66 bottles at power plants</span></div>
+    <div id="epiBottles" class="picto big epiPicto"></div>
+    <p class="epiNote">Estimate from this project's own AI logs, Nov 27 – Dec 2, 2026, using the same per-answer figures as this story. AI companies do not publish exact numbers, so the real total could be several times higher.</p>
+  </div>
+</section>
+
 <div id="scroller"></div>
-<script type="module" src="main.js?v=29"></script>
+<script type="module" src="main.js?v=32"></script>
 </body>
 </html>

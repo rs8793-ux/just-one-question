@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as viz from './viz.js?v=11';
+import * as viz from './viz.js?v=12';
 import { ic, fillIcons } from './icons.js?v=1';
 
 /* =========================================================
@@ -502,6 +502,8 @@ const KEYS = [
   { p:0.83, id:'world', pos:[0, 20, 300],    look:[0, -80, 0] },
   { p:0.95, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
   { p:1.00, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
+  { p:1.08, id:'epi',   pos:[-72, 34, 300],  look:[-72, -86, 0] },
+  { p:1.20, id:'epi',   pos:[-72, 34, 300],  look:[-72, -86, 0] },
 ];
 const V = a => new THREE.Vector3(...a), smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
 function camAt(p) {
@@ -509,11 +511,12 @@ function camAt(p) {
   const A = KEYS[i], B = KEYS[i + 1]; let t = (p - A.p) / (B.p - A.p); t = smooth(Math.min(1, Math.max(0, (t - 0.22) / 0.56)));
   // arc upward between close-ups so the move reads as zoom out, then zoom in
   const pos = V(A.pos).lerp(V(B.pos), t), dist = V(A.pos).distanceTo(V(B.pos));
-  if (A.id !== 'world' && B.id !== 'world') pos.add(new THREE.Vector3(0, Math.sin(t * Math.PI) * dist * 0.18, Math.sin(t * Math.PI) * dist * 0.35));
+  if (![A.id, B.id].some(k => k === 'world' || k === 'epi')) pos.add(new THREE.Vector3(0, Math.sin(t * Math.PI) * dist * 0.18, Math.sin(t * Math.PI) * dist * 0.35));
   return { pos, look:V(A.look).lerp(V(B.look), t), id:t < 0.5 ? A.id : B.id, t };
 }
 const bump = (p, a, b, f = 0.04) => Math.min(1, Math.max(0, (p - a + f) / f), Math.max(0, (b + f - p) / f));
 let progress = 0, target = 0;
+const STORY = 0.88;   // the story ends at 88% of the scroll; the rest is the epilogue
 
 /* =========================================================
    UI wiring
@@ -559,7 +562,7 @@ $$('.chip').forEach(c => c.addEventListener('click', () => { Object.keys(Q).forE
   askIn.value = ORIG[c.dataset.q].prompt; state.asked = false; setQuestion(c.dataset.q); askIn.dispatchEvent(new Event('input')); }));
 $('#send').addEventListener('click', () => { ask_(); scrollToP(0.13); });
 $$('nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ask_(); scrollToP(+a.dataset.go); }));
-function scrollToP(p) { scrollTo({ top:p * (document.documentElement.scrollHeight - innerHeight), behavior:reduceMotion ? 'auto' : 'smooth' }); }
+function scrollToP(p) { scrollTo({ top:p * STORY * (document.documentElement.scrollHeight - innerHeight), behavior:reduceMotion ? 'auto' : 'smooth' }); }
 function renderWater() {
   const q = Q[state.q]; $$('.toggle button').forEach(b => b.classList.toggle('on', b.dataset.w === state.water));
   $('#vBottle').innerHTML = viz.bottle(q, state.water);
@@ -606,6 +609,23 @@ function renderRecap() { if (!$('#recap')) return;
 function replay(el) { if (!el || !el.classList.contains('vis')) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
 $('#vTrain').innerHTML = viz.training(); $('#vDay').innerHTML = viz.day(); $('#vSource').innerHTML = viz.source(); $('#vTown').innerHTML = viz.town(); $('#vRank').innerHTML = viz.rank();
 const rain = viz.startRain($('#vRain'));
+const EPI_BOTTLES = 83, EPI_SITE = 17;   // see the estimate note in index.html / 调研报告.md
+/* 3D: the same 83 bottles drop onto the side of the globe that faces the camera */
+const epiGroup = new THREE.Group(); at(epiGroup, 0, -92, 0, scene);
+const epiBottles = new THREE.InstancedMesh(bottleGeo, new THREE.MeshStandardMaterial({ color:0xFFFFFF, roughness:0.25, transparent:true, opacity:0.95 }), EPI_BOTTLES);
+epiBottles.visible = false; epiGroup.add(epiBottles);
+const EPI_DOT = (() => { const axis = new THREE.Vector3(0.05, 0.62, 0.78).normalize(), up = new THREE.Vector3(0, 1, 0), cap = 1 - Math.cos(0.62);
+  const q0 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis), out = [], c = new THREE.Color();
+  for (let i = 0; i < EPI_BOTTLES; i++) { const a = Math.acos(1 - (i + 0.5) / EPI_BOTTLES * cap), az = i * 2.39996;
+    const n = new THREE.Vector3(Math.sin(a) * Math.cos(az), Math.sin(a) * Math.sin(az), Math.cos(a)).applyQuaternion(q0);
+    const pos = n.clone().multiplyScalar(GR + 0.1), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 8, 70 + Math.random() * 20, (Math.random() - 0.5) * 8));
+    const rot = new THREE.Quaternion().setFromUnitVectors(up, n), spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
+    out.push({ pos, top, rot, spin, t0:(i / EPI_BOTTLES) * 0.68 });
+    epiBottles.setColorAt(i, c.setHex(i < EPI_SITE ? 0x4FA3E3 : 0x9AA9C8)); }
+  epiBottles.instanceColor.needsUpdate = true; return out; })();
+const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(4.6, 4.6, 4.6), _es0 = new THREE.Vector3(0, 0, 0);
+let epiT0 = null;
+$('#epiBottles').innerHTML = Array.from({ length:EPI_BOTTLES }, (_, i) => `<i style="--i:${i}">${viz.ICON.bottle(1, i < EPI_SITE ? '#4FA3E3' : '#9AA9C8')}</i>`).join('');
 fillIcons(); setQuestion('text'); renderRecap();
 document.fonts.ready.then(() => { bubble.userData.last = undefined; drawBubble(Q[state.q].prompt, state.asked ? Q[state.q].partial + '…' : null); });
 
@@ -632,7 +652,7 @@ const col = new THREE.Color();
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05), T = clock.elapsedTime; frame++;
   progress += (target - progress) * (reduceMotion ? 1 : Math.min(1, dt * 4));
-  const p = progress, q = Q[state.q];
+  const p = progress / STORY, q = Q[state.q];
   if (p > 0.06 && !state.asked) ask_();
 
   const c = camAt(p);
@@ -650,7 +670,7 @@ function tick() {
   ask.visible = since > 0.2;
 
   // world chapter: the whole model shrinks onto the globe
-  const wf = smooth(bump(p, 0.80, 0.875, 0.03));
+  const wf = Math.max(smooth(bump(p, 0.80, 0.875, 0.03)), smooth(Math.min(1, Math.max(0, (p - 1.02) / 0.05))));
   world.scale.setScalar(1 - wf * 0.95); world.position.set(0, -wf * 34, 0);
   globe.visible = wf > 0.001; globe.scale.setScalar(Math.max(0.001, wf)); globe.rotation.y = -0.9 + T * 0.03;
   hubSprites.forEach((s, i) => s.scale.setScalar((5 + s.userData.s * 6) * (1 + 0.15 * Math.sin(T * 2 + i))));
@@ -732,6 +752,15 @@ function tick() {
 
   $$('.step').forEach(s => { const v = p >= +s.dataset.a && p <= +s.dataset.b; if (v !== s.classList.contains('vis')) { s.classList.toggle('vis', v); if (v) replay(s); else s.classList.remove('play'); } });
   rain(performance.now(), c.id === 'world' && !reduceMotion);
+  // epilogue: this website's bottles fall out of the sky onto the world, then the count settles
+  if (p > 1.035) { epiT0 ??= performance.now(); } else epiT0 = null;
+  { const e = epiT0 === null ? 0 : reduceMotion ? 1 : (performance.now() - epiT0) / 4200; let landed = 0;
+    epiBottles.visible = e > 0;
+    for (let i = 0; i < EPI_BOTTLES; i++) { const u = Math.min(1, Math.max(0, (e - EPI_DOT[i].t0) / 0.32)), k = easeBounce(u); if (u >= 1) landed++;
+      const P = EPI_DOT[i]; _ep.copy(P.top).lerp(P.pos, k); _eq.copy(P.spin).slerp(P.rot, Math.min(1, u * 1.4));
+      _em.compose(_ep, _eq, u > 0 ? _es1 : _es0); epiBottles.setMatrixAt(i, _em); }
+    epiBottles.instanceMatrix.needsUpdate = true;
+    $('#epiCount').textContent = fmt(landed); }
   $$('.rail i').forEach(i => { const ip = +i.dataset.p; i.classList.toggle('now', Math.abs(p - ip) < 0.055); i.classList.toggle('done', p > ip + 0.055); });
   const ni = p < 0.42 ? 0 : p < 0.64 ? 1 : p < 0.89 ? 2 : 3; $$('nav a').forEach((a, i) => a.classList.toggle('on', p > 0.08 && i === ni));
 
@@ -740,5 +769,5 @@ function tick() {
   requestAnimationFrame(tick);
 }
 readScroll(); progress = target;
-window.__jump = p => { scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)); target = progress = p; };
+window.__jump = p => { scrollTo(0, p * STORY * (document.documentElement.scrollHeight - innerHeight)); target = progress = p * STORY; };
 requestAnimationFrame(tick);
