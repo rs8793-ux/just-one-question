@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=16">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -85,7 +85,7 @@
   <div id="vSource" class="viz"></div>
 </section>
 <section class="step card right" data-a="0.55" data-b="0.64">
-  <div class="q">Your guess 1 of 5</div>
+  <div class="q">Your guess 1 of 3</div>
   <h3>How many Olympic pools did that one data center use in a year?</h3>
   <div class="slider"><input type="range" id="g2" min="0" max="3000" step="10" value="300" aria-label="Your guess in pools"><div class="truth" id="g2t" style="left:51%"><b>Real: 1,530</b></div></div>
   <div class="ticks"><span>0</span><span id="g2v">You: 300</span><span>3,000</span></div>
@@ -99,7 +99,7 @@
   <div class="chipsRow"><span class="pill red">Water rates +99% by 2036</span><span class="pill">Google: 12% of town water in 2012, ~33% in 2024</span></div>
 </section>
 <section class="step card right" data-a="0.65" data-b="0.715">
-  <div class="q">Your guess 2 of 5</div>
+  <div class="q">Your guess 2 of 3</div>
   <h3>What share of this town's water goes to one company?</h3>
   <div class="slider"><input type="range" id="g3" min="0" max="100" value="10" aria-label="Your guess in percent"><div class="truth" id="g3t" style="left:33%"><b>Real: about 33%</b></div></div>
   <div class="ticks"><span>0%</span><span id="g3v">You: 10%</span><span>100%</span></div>
@@ -132,7 +132,7 @@
   <div id="vRank" class="viz"></div>
 </section>
 <section class="step card right low" data-a="0.79" data-b="0.88">
-  <div class="q">Your guess 3 of 5</div>
+  <div class="q">Your guess 3 of 3</div>
   <h3>How many questions do you ask an AI each day?</h3>
   <div class="slider"><input type="range" id="g4" min="0" max="50" value="15" aria-label="Questions per day"></div>
   <div class="ticks"><span>0</span><span id="g4v">You: 15</span><span>50</span></div>
@@ -140,36 +140,40 @@
 </section>
 
 <section class="step finale" data-a="0.91" data-b="1.01">
-  <div class="fcol">
-    <div class="card static" id="answerCard"></div>
-    <div class="card static"><div class="q">Your guesses</div><div id="recap"></div></div>
-  </div>
-  <div class="card static chart">
-    <div class="q">Your guess 4 of 5</div>
-    <h3>Since 2019, did Google's emissions go up or down?</h3>
-    <div class="row"><button class="go small ghost" data-g5="down">Down</button><button class="go small ghost" data-g5="up">Up</button></div>
-    <div id="g5out" hidden>
-      <h3 class="huge">They promised net zero by 2030. Their emissions went the other way.</h3>
-      <svg id="emis" viewBox="0 0 552 330"></svg>
-      <p class="g6"><b>Guess 5 of 5:</b> which of OpenAI, Anthropic or xAI publishes an audited carbon inventory? <span>None of them, as of 2026.</span></p>
-    </div>
-    <details class="sources">
-      <summary>Sources</summary>
-      <ul>
-        <li>Electricity per answer: Google 2009 (search, 0.3 Wh); OpenAI 2025 (text, 0.34 Wh); Microsoft Research 2025 (long reasoning, 3.9 Wh); MIT Technology Review 2025 (image 1.2 Wh, 5-second video 944 Wh).</li>
-        <li>Training: Patterson et al. 2021 (GPT-3, 1,287 MWh); Meta model card 2024 (Llama 3.1 405B, upper estimate); GPT-4 is an outside estimate of 50–62 GWh, never confirmed by OpenAI. US home: 10,791 kWh a year (EIA).</li>
-        <li>Water per answer: OpenAI 2025 (0.32 mL per text answer; Google reports 0.26 mL). Other answers scaled at 0.94 mL per Wh. Power-plant water: 3.7 mL per Wh (Li et al., Making AI Less Thirsty, 2025).</li>
-        <li>One data center, one day: Google's Council Bluffs, Iowa site used 1.01 billion gallons in 2024 (Google 2025 Environmental Report). Home use: 82 gallons per person per day (EPA).</li>
-        <li>Siting: Lincoln Institute 2025; Data Center Knowledge. The Dalles: OPB, January 2026.</li>
-        <li>Mansfield, Georgia: The New York Times, July 2025; Marketplace, August 2025; AJC and WSB-TV, September 2026. The lawsuit's claims are allegations.</li>
-        <li>Biggest AI data centers: Epoch AI Frontier Data Centers, November 2026 (IT power, ±40%). 1 MW all year ≈ 812 US homes (EIA).</li>
-        <li>Emissions: company sustainability reports 2024–2026. Index: baseline year = 100 (Google and Amazon 2019, Microsoft and Meta 2020). Amazon's pledge is net zero by 2040; its 2019–2021 values use an older method.</li>
-      </ul>
-    </details>
-  </div>
+  <article class="card static summary">
+    <p class="sum">One AI text answer uses about as much electricity as a Google search (0.34 Wh) and about 0.32 mL of water, a few drops. An AI image uses almost four times that electricity, and a five-second AI video about 2,800 times. Billions of questions a day add up inside data centers that cool their chips with drinking-quality water and let much of it evaporate: in 2024, Google's site in Council Bluffs, Iowa, used about 21 million bottles of water a day. These buildings go up next to small towns because the power lines, land and water are there, and some neighbors, like the Morris family in Mansfield, Georgia, say their taps ran dry. Google, Microsoft and Meta promised net zero or better by 2030, yet in 2025 Google's emissions were 81% higher than in 2019, and Microsoft, Meta and Amazon also went up. One question is tiny. All of them together are not.</p>
+    <h3>Sources</h3>
+    <ol class="cites">
+      <li>Altman, S. (2025, June 10). <i>The gentle singularity</i>. blog.samaltman.com</li>
+      <li>Google. (2009, January 11). Powering a Google search. <i>Official Google Blog</i>.</li>
+      <li>Google Cloud. (2025, August 21). Measuring the environmental impact of AI inference. arXiv:2508.15734.</li>
+      <li>Microsoft Research. (2025). Preprint on the energy use of AI inference (v2). arXiv:2509.20241.</li>
+      <li>O'Donnell, J., &amp; Crownhart, C. (2025, May 20). We did the math on AI's energy footprint. <i>MIT Technology Review</i>.</li>
+      <li>Patterson, D., et al. (2021). Carbon emissions and large neural network training. arXiv:2104.10350.</li>
+      <li>Meta. (2024, July). <i>Llama 3.1 model card</i>.</li>
+      <li>Li, P., Yang, J., Islam, M. A., &amp; Ren, S. (2025). Making AI less "thirsty." <i>Communications of the ACM</i>. arXiv:2304.03271.</li>
+      <li>Google. (2025). <i>2025 Environmental Report</i> (Council Bluffs, Iowa water use, 2024).</li>
+      <li>Google. (2026). <i>2026 Environmental Report</i> (emissions 2019–2025).</li>
+      <li>Microsoft. (2026). <i>Environmental sustainability data fact sheet</i>.</li>
+      <li>Amazon. (2025). <i>Sustainability report</i>.</li>
+      <li>Trellis. (2026, November). Reporting on Meta's 2025 emissions.</li>
+      <li>U.S. EPA WaterSense. Indoor water use per person (82 gallons a day).</li>
+      <li>U.S. Energy Information Administration. Average U.S. household electricity use (10,791 kWh a year).</li>
+      <li>Bloomberg. (2025, May). Analysis of new U.S. data centers in water-stressed areas (WRI Aqueduct, DC Byte).</li>
+      <li>Lincoln Institute of Land Policy. (2025). Data drain: The land and water impacts of data centers. <i>Land Lines</i>.</li>
+      <li>Data Center Knowledge. Urban vs. rural: Why data centers are built where they are.</li>
+      <li>OPB. (2026, January). Reporting on Google's water use in The Dalles, Oregon.</li>
+      <li><i>The New York Times</i>. (2025, July). Their water taps ran dry when Meta built next door.</li>
+      <li>Marketplace. (2025, August 11). Data centers are causing problems for their neighbors.</li>
+      <li><i>The Atlanta Journal-Constitution</i>. (2026, September). Georgia families sue Meta, accuse its data center of tainting their water. Claims are allegations.</li>
+      <li>WSB-TV. (2026, September). 4 Georgia families sue Meta, claim data center construction contaminated well water.</li>
+      <li>Epoch AI. (2026, November). <i>Frontier Data Centers</i> database.</li>
+      <li>ICCT. Average passenger CO₂ per km, used for the flight comparison.</li>
+    </ol>
+  </article>
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=28"></script>
+<script type="module" src="main.js?v=29"></script>
 </body>
 </html>

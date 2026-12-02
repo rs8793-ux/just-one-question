@@ -578,9 +578,9 @@ function renderG4() {
 }
 g4.addEventListener('input', renderG4);
 $$('[data-g5]').forEach(b => b.addEventListener('click', () => { state.g5 = b.dataset.g5; $$('[data-g5]').forEach(x => x.classList.toggle('pick', x === b)); $('#g5out').hidden = false; renderRecap(); }));
-function renderAnswer() { const q = Q[state.q];
+function renderAnswer() { if (!$('#answerCard')) return; const q = Q[state.q];
   $('#answerCard').innerHTML = `<div class="q">${q.prompt}</div><div class="ans"><b>${q.answer}</b><p>${q.body}</p></div><div class="receipt"><div><b>${whTxt(q.wh)} Wh</b>electricity</div><div><b>${q.plantMl >= 250 ? (q.plantMl / 500).toFixed(1) + ' bottles' : '1/' + fmt(500 / q.plantMl) + ' bottle'}</b>water, incl. power plant</div><div><b>1 of 2.5B</b>questions today</div></div>`; }
-function renderRecap() {
+function renderRecap() { if (!$('#recap')) return;
   const q = Q[state.q], short = s => s.replace('A LED bulb for about ', 'LED ').replace('About ', '');
   const rows = [
     ['Pools, one data center, one year', state.g2 === null ? '–' : fmt(state.g2), '1,530', state.g2 === null ? null : Math.abs(state.g2 - 1530) < 300],
@@ -591,7 +591,7 @@ function renderRecap() {
   $('#recap').innerHTML = `<span class="h">Question</span><span class="h">You</span><span class="h">Real</span>` + rows.map(([a, u, r, ok]) => `<span>${a}</span><b style="color:${ok === true ? '#2E8B6A' : ok === false ? '#E4432E' : '#14275E'}">${u}</b><b>${r}</b>`).join('');
 }
 (function emissions() {
-  const s = $('#emis'), W = 552, H = 330, l = 34, r = 100, t = 12, b = 26;
+  const s = $('#emis'); if (!s) return; const W = 552, H = 330, l = 34, r = 100, t = 12, b = 26;
   const X = y => l + (y - 2019) / (2030 - 2019) * (W - l - r), Y = v => t + (1 - v / 260) * (H - t - b);
   const S = { Google:[[2019,100],[2020,89],[2021,106],[2022,120],[2023,136],[2024,153],[2025,181]], Microsoft:[[2020,100],[2021,107],[2022,106],[2023,125],[2024,126],[2025,158]],
     Meta:[[2020,100],[2021,115],[2022,170],[2023,149],[2024,164],[2025,239]], Amazon:[[2019,100],[2020,119],[2021,140],[2022,128],[2023,128],[2024,136],[2025,158]] };

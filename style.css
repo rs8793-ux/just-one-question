@@ -243,3 +243,10 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .sources{margin-top:14px;padding-top:10px;border-top:1px solid rgba(20,39,94,.12);font-size:12px;color:var(--muted)}
 .sources summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13px}
 .sources ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;line-height:1.4;max-height:220px;overflow:auto}
+
+/* last page: one summary paragraph + cited sources */
+.finale .summary{width:min(760px,100%);background:rgba(255,255,255,.97);box-shadow:0 18px 50px rgba(20,39,94,.18);max-height:100%;overflow:auto;padding:30px 34px}
+.finale .sum{font-size:18px !important;line-height:1.6 !important;color:var(--navy) !important;margin:0 0 22px !important;text-wrap:pretty}
+.finale .summary h3{font-size:15px;margin:0 0 8px}
+.cites{margin:0;padding-left:22px;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:#4B5B84}
+.cites i{font-style:italic}
