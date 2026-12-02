@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -34,15 +34,15 @@
   <i data-p="0.59" data-l="Water"></i><i data-p="0.69" data-l="Next door"></i><i data-p="0.745" data-l="The tap"></i><i data-p="0.83" data-l="World"></i><i data-p="0.95" data-l="Answer"></i>
 </div>
 
-<div class="capsule" id="capsule"><i id="capEmoji">🍳</i><span id="capLabel">A lunch idea</span><em id="capWh">0.34 Wh per answer</em></div>
+<div class="capsule" id="capsule"><i id="capEmoji" data-ic="lunch"></i><span id="capLabel">A lunch idea</span><em id="capWh">0.34 Wh per answer</em></div>
 
 <!-- ======= overlay steps (visibility driven by scroll progress) ======= -->
 <section class="step hero" data-a="0" data-b="0.05">
   <h1>How much water is one question?</h1>
   <div class="chips" role="group" aria-label="Pick a question">
-    <button class="chip on" data-q="text">🍳 Two eggs. Any lunch ideas?</button>
-    <button class="chip" data-q="image">🖼 Draw my cat as an astronaut</button>
-    <button class="chip" data-q="video">🎬 Make a 5-second video of it</button>
+    <button class="chip on" data-q="text"><i class="jw" data-ic="lunch"></i>Two eggs. Any lunch ideas?</button>
+    <button class="chip" data-q="image"><i class="jw" data-ic="image"></i>Draw my cat as an astronaut</button>
+    <button class="chip" data-q="video"><i class="jw" data-ic="video"></i>Make a 5-second video of it</button>
   </div>
   <form class="askForm" id="askForm" autocomplete="off"><label for="askIn" class="sr">Type your question</label>
     <input id="askIn" maxlength="56" value="Two eggs. Any lunch ideas?" spellcheck="false"><button type="submit" aria-label="Send your question"></button></form>
@@ -86,9 +86,9 @@
 <section class="step left wide" data-a="0.43" data-b="0.51">
   <h2>Why water?</h2><hr>
   <div class="why">
-    <div><b>⚡</b>Chips turn power into heat</div><span>›</span>
-    <div><b>💧</b>Water carries the heat to the roof</div><span>›</span>
-    <div><b>☁️</b>It evaporates and is gone</div>
+    <div><b><i class="jw" data-ic="electricity"></i></b>Chips turn power into heat</div><span>›</span>
+    <div><b><i class="jw" data-ic="water"></i></b>Water carries the heat to the roof</div><span>›</span>
+    <div><b><i class="jw" data-ic="evaporation"></i></b>It evaporates and is gone</div>
   </div>
   <p class="lead" id="bottleLead">How much water did your question use?</p>
   <div class="toggle" role="group"><button class="on" data-w="site">At the data center</button><button data-w="plant">+ at the power plant</button></div>
@@ -124,9 +124,9 @@
   <div class="ticks"><span>0%</span><span id="g3v">You: 10%</span><span>100%</span></div>
   <button class="go small" data-lock="g3">Lock in my guess</button>
   <div class="cases">
-    <div><b>🏠 Newton County, Georgia</b>A family 1,000 ft from a Meta site says their well filled with sediment.</div>
-    <div><b>🏭 Memphis, Tennessee</b>35 gas turbines seen at xAI. Only 15 disclosed.</div>
-    <div><b>🌵 Querétaro, Mexico</b>One permit = 24% of the town's water, in drought.</div>
+    <div><b><i class="jw" data-ic="household"></i>Newton County, Georgia</b>A family 1,000 ft from a Meta site says their well filled with sediment.</div>
+    <div><b><i class="jw" data-ic="turbine"></i>Memphis, Tennessee</b>35 gas turbines seen at xAI. Only 15 disclosed.</div>
+    <div><b><i class="jw" data-ic="drought"></i>Querétaro, Mexico</b>One permit = 24% of the town's water, in drought.</div>
   </div>
 </section>
 
@@ -179,6 +179,6 @@
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=22"></script>
+<script type="module" src="main.js?v=23"></script>
 </body>
 </html>

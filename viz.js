@@ -1,6 +1,7 @@
 /* Pictogram comparisons: numbers turned into bottles, homes, people and bulbs.
    Every figure here comes from ../调研报告.md; derived values are computed below and labelled as estimates on the page. */
 
+import { ic } from './icons.js?v=1';
 export const ICON = {
   bottle: (fill = 1, c = '#4FA3E3') => `<svg viewBox="0 0 14 30" class="ic bottle"><defs><clipPath id="bc${Math.round(fill * 1000)}"><rect x="0" y="${30 - 22 * fill}" width="14" height="30"/></clipPath></defs>
     <path d="M5 0h4v3.4c0 .8.6 1.4 1.3 1.9C12 6.6 13 8.4 13 10.4V27a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V10.4c0-2 1-3.8 2.7-5.1C4.4 4.8 5 4.2 5 3.4z" fill="#E6F1FA" stroke="#9CC3E4" stroke-width=".8"/>
@@ -20,17 +21,17 @@ const grid = (n, html, cls = '', faded = 0) => `<div class="picto ${cls}">` + Ar
 /* ---------- Q2: one question vs one Google search (LED minutes) ---------- */
 export function search(qKey) {
   const rows = [
-    ['🔎', 'Google search', 0.3, null],
-    ['🍳', 'AI text answer', 0.34, 'text'],
-    ['🖼', 'AI image', 1.22, 'image'],
-    ['🧠', 'Long "thinking" answer', 3.9, null],
-    ['🎬', '5-second AI video', 944, 'video'],
+    ['search', 'Google search', 0.3, null],
+    ['text', 'AI text answer', 0.34, 'text'],
+    ['image', 'AI image', 1.22, 'image'],
+    ['reasoning', 'Long "thinking" answer', 3.9, null],
+    ['video', '5-second AI video', 944, 'video'],
   ];
   const min = wh => wh / 9 * 60, max = min(3.9) / 0.62;
   return `<div class="hbars">` + rows.map(([e, l, wh, k]) => {
     const m = min(wh), over = m > max, w = over ? 100 : Math.max(1.5, m / max * 100);
     const lab = m >= 120 ? `${fmt(m / 60)} hours` : `${m < 10 ? m.toFixed(1) : fmt(m)} min`;
-    return `<div class="hb ${k === qKey ? 'me' : ''} ${over ? 'over' : ''}"><span class="hl">${e} ${l}${k === qKey ? ' <em>yours</em>' : ''}</span>
+    return `<div class="hb ${k === qKey ? 'me' : ''} ${over ? 'over' : ''}"><span class="hl">${ic(e)} ${l}${k === qKey ? ' <em>yours</em>' : ''}</span>
       <span class="track"><span class="fill" style="--w:${w}%">${ICON.bulb()}</span></span><b>${lab}</b></div>`;
   }).join('') + `</div><p class="note">A text answer and a Google search use about the same. A 5-second video uses as much as <b>2,800</b> text answers.</p>`;
 }
@@ -44,8 +45,8 @@ export function training() {
   ];
   return rows.map(([n, , icons, faded, lab]) => `<div class="prow stack"><div class="plab"><b>${n}</b><span>${lab}</span></div>${grid(icons, ICON.house(), 'tiny', faded)}</div>`).join('') +
     `<div class="legend">${ICON.house()} = 25 US homes, a whole year of electricity</div>
-     <div class="facts"><div>💧 Training GPT-3 also used about <b>5.4 million litres</b> of water: <b>10.9 million bottles</b>.</div>
-     <div>✈️ Its CO₂ ≈ <b>1,100</b> one-way flights from London to New York.</div></div>`;
+     <div class="facts"><div>${ic('water')} Training GPT-3 also used about <b>5.4 million litres</b> of water: <b>10.9 million bottles</b>.</div>
+     <div>${ic('flight')} Its CO₂ ≈ <b>1,100</b> one-way flights from London to New York.</div></div>`;
 }
 
 /* ---------- Q2/Q3: water for your question, in bottles ---------- */
@@ -76,7 +77,7 @@ export function source() {
 
 /* ---------- Q4: the town ---------- */
 export function town() {
-  return `<div class="why4">${[['⚡', 'Big power lines'], ['🏞', 'Cheap open land'], ['💧', 'Water supply'], ['💰', 'Tax breaks']].map(([e, t]) => `<div><b>${e}</b>${t}</div>`).join('')}</div>
+  return `<div class="why4">${[['electricity', 'Big power lines'], ['land', 'Cheap open land'], ['water', 'Water supply'], ['tax', 'Tax breaks']].map(([e, t]) => `<div><b>${ic(e)}</b>${t}</div>`).join('')}</div>
     <div class="mini" style="margin-top:14px">The Dalles, Oregon: 16,000 people + one Google data center</div>
     ${grid(28, i => ICON.person(i < 16 ? '#14275E' : '#E4432E'), 'small')}
     <div class="legend">${ICON.person('#14275E')} 1,000 residents &nbsp; ${ICON.person('#E4432E')} the data center's water, counted as 1,000 more people</div>`;

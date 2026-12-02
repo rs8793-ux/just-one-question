@@ -2,21 +2,22 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as viz from './viz.js?v=10';
+import * as viz from './viz.js?v=11';
+import { ic, fillIcons } from './icons.js?v=1';
 
 /* =========================================================
    Data (sources: ../调研报告.md)
    ========================================================= */
 const Q = {
-  text:  { emoji:'🍳', label:'A lunch idea', short:'lunch idea', prompt:'Two eggs. Any lunch ideas?', wh:0.34, ml:0.32, plantMl:1.6,
+  text:  { icon:'lunch', label:'A lunch idea', short:'lunch idea', prompt:'Two eggs. Any lunch ideas?', wh:0.34, ml:0.32, plantMl:1.6,
            partial:'Try a scallion om', answer:'Try a scallion omelet.',
            body:'Whisk two eggs with chopped scallions and a pinch of salt. Cook on medium heat until just set, then serve on rice.',
            g1:['A full phone charge','A LED bulb for about 2 minutes','An hour of Netflix'], g1ok:1, led:'2 minutes', heat:1 },
-  image: { emoji:'🖼', label:'A cat portrait', short:'cat portrait', prompt:'Draw my cat as an astronaut.', wh:1.22, ml:1.15, plantMl:5.6,
+  image: { icon:'image', label:'A cat portrait', short:'cat portrait', prompt:'Draw my cat as an astronaut.', wh:1.22, ml:1.15, plantMl:5.6,
            partial:'Here is your ca', answer:'Here is your cat, in a tiny space suit.',
            body:'One 1024 × 1024 image from an open image model, generated in 50 steps.',
            g1:['A LED bulb for about 8 minutes','A full phone charge','An hour of Netflix'], g1ok:0, led:'8 minutes', heat:2 },
-  video: { emoji:'🎬', label:'A 5-second video', short:'5-second video', prompt:'Make a 5-second video of it.', wh:944, ml:890, plantMl:4360,
+  video: { icon:'video', label:'A 5-second video', short:'5-second video', prompt:'Make a 5-second video of it.', wh:944, ml:890, plantMl:4360,
            partial:'Rendering frame 1', answer:'Your 5-second video is ready.',
            body:'Five seconds at 16 frames per second from an open video model: about as much electricity as running a microwave for an hour.',
            g1:['A LED bulb for about 2 minutes','A full phone charge','About 12 hours of Netflix'], g1ok:2, led:'105 hours', heat:5 },
@@ -524,8 +525,8 @@ function useTyped() {
   if (preset) { state.custom = false; setQuestion(preset); return; }
   state.custom = true; Object.assign(Q[k], CUSTOM[k], { prompt:t }); setQuestion(k);
 }
-const KIND_TXT = { text:'🍳 We will count this as one text answer.', image:'🖼 We will count this as one AI image.', video:'🎬 We will count this as one 5-second AI video.' };
-askIn.addEventListener('input', () => { const t = askIn.value.trim(); $('#kindHint').textContent = t ? KIND_TXT[kindOf(t)] + ' Press Enter to send.' : 'Type your own question, or pick one.';
+const KIND_TXT = { text:ic('text') + ' We will count this as one text answer.', image:ic('image') + ' We will count this as one AI image.', video:ic('video') + ' We will count this as one 5-second AI video.' };
+askIn.addEventListener('input', () => { const t = askIn.value.trim(); $('#kindHint').innerHTML = t ? KIND_TXT[kindOf(t)] + ' Press Enter to send.' : 'Type your own question, or pick one.';
   $$('.chip').forEach(c => c.classList.toggle('on', ORIG[c.dataset.q].prompt === t)); });
 askIn.addEventListener('focus', () => askForm.classList.add('focus')); askIn.addEventListener('blur', () => askForm.classList.remove('focus'));
 askForm.addEventListener('submit', e => { e.preventDefault(); ask_(); setTimeout(() => scrollToP(0.13), reduceMotion ? 0 : 1100); });
@@ -544,7 +545,7 @@ function placeAskInput() {
 function setQuestion(k) {
   state.q = k; const q = Q[k];
   $$('.chip').forEach(c => c.classList.toggle('on', !state.custom && c.dataset.q === k));
-  $('#capEmoji').textContent = q.emoji; $('#capLabel').textContent = q.label; $('#capWh').textContent = `${whTxt(q.wh)} Wh per answer`;
+  $('#capEmoji').innerHTML = ic(state.custom && state.q === 'text' ? 'text' : q.icon); $('#capLabel').textContent = q.label; $('#capWh').textContent = `${whTxt(q.wh)} Wh per answer`;
   drawBubble(q.prompt, state.asked ? q.partial + '…' : null); bubble.userData.last = undefined;
   renderG1(); renderWater(); renderAnswer(); renderG4();
   $('#vSearch').innerHTML = viz.search(k);
@@ -614,7 +615,7 @@ function renderRecap() {
 function replay(el) { if (!el || !el.classList.contains('vis')) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
 $('#vTrain').innerHTML = viz.training(); $('#vDay').innerHTML = viz.day(); $('#vSource').innerHTML = viz.source(); $('#vTown').innerHTML = viz.town(); $('#vRank').innerHTML = viz.rank();
 const rain = viz.startRain($('#vRain'));
-setQuestion('text'); renderRecap();
+fillIcons(); setQuestion('text'); renderRecap();
 document.fonts.ready.then(() => { bubble.userData.last = undefined; drawBubble(Q[state.q].prompt, state.asked ? Q[state.q].partial + '…' : null); });
 
 /* hover tooltips */
