@@ -238,3 +238,8 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 
 .tapstory.card{width:400px;top:96px;background:rgba(255,255,255,.94)}
 .tapstory.card h2{font-size:38px}
+
+/* one collapsed sources list at the end instead of small print in every panel */
+.sources{margin-top:14px;padding-top:10px;border-top:1px solid rgba(20,39,94,.12);font-size:12px;color:var(--muted)}
+.sources summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13px}
+.sources ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;line-height:1.4;max-height:220px;overflow:auto}

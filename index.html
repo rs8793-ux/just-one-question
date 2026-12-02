@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -60,13 +60,11 @@
   <h2>One question vs<br>one Google search</h2><hr>
   <p class="lead">How long could a 9 W LED bulb shine on the same electricity?</p>
   <div id="vSearch" class="viz"></div>
-  <div class="src">Google 2009 (0.3 Wh per search); OpenAI 2025 (0.34 Wh); Microsoft Research 2025 (long reasoning, 3.9 Wh); MIT Technology Review 2025 (image 1.2 Wh, 5-second video 944 Wh).</div>
 </section>
 
 <section class="step left wide" data-a="0.32" data-b="0.40">
   <p class="lead">These same racks first spent months teaching the model. Electricity for one training run, shown as US homes powered for a whole year.</p>
   <div id="vTrain" class="viz"></div>
-  <div class="src">Patterson et al. 2021 (GPT-3, 1,287 MWh); Meta model card 2024 (Llama 3.1 405B, upper estimate); GPT-4 is an outside estimate of 50–62 GWh, never confirmed by OpenAI. US home: 10,791 kWh a year (EIA).</div>
 </section>
 
 <section class="step left wide" data-a="0.43" data-b="0.51">
@@ -79,13 +77,11 @@
   <p class="lead" id="bottleLead">How much water did your question use?</p>
   <div class="toggle" role="group"><button class="on" data-w="site">At the data center</button><button data-w="plant">+ at the power plant</button></div>
   <div id="vBottle" class="viz"></div>
-  <div class="src" id="bottleSrc"></div>
 </section>
 
 <section class="step left wide" data-a="0.55" data-b="0.63">
   <h2>One data center,<br>one day</h2><hr>
   <div id="vDay" class="viz"></div>
-  <div class="src">Google's Council Bluffs, Iowa site used 1.01 billion gallons in 2024 (Google 2025 Environmental Report): about 21 million 500 mL bottles a day. Home use: 82 gallons per person per day (EPA). Blue tiles on the model: <b id="poolCount">0</b> Olympic pools a year.</div>
   <div id="vSource" class="viz"></div>
 </section>
 <section class="step card right" data-a="0.55" data-b="0.64">
@@ -101,7 +97,6 @@
   <p class="lead">Data centers follow the power lines. Towns already have them, plus land, water and tax breaks to offer.</p>
   <div id="vTown" class="viz"></div>
   <div class="chipsRow"><span class="pill red">Water rates +99% by 2036</span><span class="pill">Google: 12% of town water in 2012, ~33% in 2024</span></div>
-  <div class="src">Siting: Lincoln Institute 2025; Data Center Knowledge. The Dalles: OPB, January 2026. People-equivalent: 82 gallons per person per day (EPA).</div>
 </section>
 <section class="step card right" data-a="0.65" data-b="0.715">
   <div class="q">Your guess 2 of 5</div>
@@ -125,7 +120,6 @@
     <div><b>2025</b><span>The county says the data center uses about <em>10%</em> of all its water. Water rates will rise <em>33%</em> in two years.</span></div>
     <div><b>2026</b>Four families sue, saying blasting and digging pushed sediment into the aquifer. Meta says its study found an effect "unlikely".</div>
   </div>
-  <div class="src">The New York Times, "Their Water Taps Ran Dry When Meta Built Next Door," July 2025; Marketplace, August 2025; AJC and WSB-TV, September 2026. The lawsuit's claims are allegations.</div>
 </section>
 <section class="step center" data-a="0.79" data-b="0.87">
   <h2 class="big">Now add up every question.</h2>
@@ -136,7 +130,6 @@
   <div class="q">The biggest AI data centers</div>
   <h3>Each one, if run at full power for a year, uses as much electricity as…</h3>
   <div id="vRank" class="viz"></div>
-  <div class="src">Epoch AI Frontier Data Centers, November 2026 (IT power, ±40%). 1 MW all year ≈ 812 US homes (EIA).</div>
 </section>
 <section class="step card right low" data-a="0.79" data-b="0.88">
   <div class="q">Your guess 3 of 5</div>
@@ -158,13 +151,25 @@
     <div id="g5out" hidden>
       <h3 class="huge">They promised net zero by 2030. Their emissions went the other way.</h3>
       <svg id="emis" viewBox="0 0 552 330"></svg>
-      <div class="src">Index: each company's baseline year = 100 (Google and Amazon 2019, Microsoft and Meta 2020). Sources: company sustainability reports 2024–2026. Amazon's pledge is net zero by 2040; its 2019–2021 values use an older method.</div>
       <p class="g6"><b>Guess 5 of 5:</b> which of OpenAI, Anthropic or xAI publishes an audited carbon inventory? <span>None of them, as of 2026.</span></p>
     </div>
+    <details class="sources">
+      <summary>Sources</summary>
+      <ul>
+        <li>Electricity per answer: Google 2009 (search, 0.3 Wh); OpenAI 2025 (text, 0.34 Wh); Microsoft Research 2025 (long reasoning, 3.9 Wh); MIT Technology Review 2025 (image 1.2 Wh, 5-second video 944 Wh).</li>
+        <li>Training: Patterson et al. 2021 (GPT-3, 1,287 MWh); Meta model card 2024 (Llama 3.1 405B, upper estimate); GPT-4 is an outside estimate of 50–62 GWh, never confirmed by OpenAI. US home: 10,791 kWh a year (EIA).</li>
+        <li>Water per answer: OpenAI 2025 (0.32 mL per text answer; Google reports 0.26 mL). Other answers scaled at 0.94 mL per Wh. Power-plant water: 3.7 mL per Wh (Li et al., Making AI Less Thirsty, 2025).</li>
+        <li>One data center, one day: Google's Council Bluffs, Iowa site used 1.01 billion gallons in 2024 (Google 2025 Environmental Report). Home use: 82 gallons per person per day (EPA).</li>
+        <li>Siting: Lincoln Institute 2025; Data Center Knowledge. The Dalles: OPB, January 2026.</li>
+        <li>Mansfield, Georgia: The New York Times, July 2025; Marketplace, August 2025; AJC and WSB-TV, September 2026. The lawsuit's claims are allegations.</li>
+        <li>Biggest AI data centers: Epoch AI Frontier Data Centers, November 2026 (IT power, ±40%). 1 MW all year ≈ 812 US homes (EIA).</li>
+        <li>Emissions: company sustainability reports 2024–2026. Index: baseline year = 100 (Google and Amazon 2019, Microsoft and Meta 2020). Amazon's pledge is net zero by 2040; its 2019–2021 values use an older method.</li>
+      </ul>
+    </details>
   </div>
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=27"></script>
+<script type="module" src="main.js?v=28"></script>
 </body>
 </html>

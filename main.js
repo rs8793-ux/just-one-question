@@ -563,9 +563,6 @@ function scrollToP(p) { scrollTo({ top:p * (document.documentElement.scrollHeigh
 function renderWater() {
   const q = Q[state.q]; $$('.toggle button').forEach(b => b.classList.toggle('on', b.dataset.w === state.water));
   $('#vBottle').innerHTML = viz.bottle(q, state.water);
-  $('#bottleSrc').textContent = state.water === 'site'
-    ? `At the data center: ${mlTxt(q.ml)} per ${q.short}. ${state.q === 'text' ? 'OpenAI, 2025 (Google reports 0.26 mL).' : 'Estimate, scaled from the per-answer ratio OpenAI reported (0.94 mL per Wh).'}`
-    : `Adding water evaporated at power plants: about ${mlTxt(q.plantMl)} per ${q.short}. Estimate using 3.7 mL per Wh for US power plants (Li et al., Making AI Less Thirsty, 2025).`;
   replay($('#vBottle').closest('.step'));
 }
 $$('.toggle button').forEach(b => b.addEventListener('click', () => { state.water = b.dataset.w; renderWater(); }));
@@ -709,7 +706,7 @@ function tick() {
     bottles.instanceMatrix.needsUpdate = true; pileTag.element.style.opacity = shown > BOT.length * 0.6 && wf < 0.05 ? 1 : 0; }
   // water chapter: pool tiles fill in, tanks draw down
   const wk = smooth(Math.min(1, Math.max(0, (p - 0.53) / 0.07)));
-  pools.count = Math.round(POOLS * wk); $('#poolCount').textContent = fmt(pools.count);
+  pools.count = Math.round(POOLS * wk);
   tanks.forEach((t, i) => { t.scale.y = 1 - 0.5 * wk * (0.6 + i * 0.2); t.position.y = 0.1 + 2.3 * t.scale.y; });
   // town chapter: bars grow, wells drop
   const tk = smooth(Math.min(1, Math.max(0, (p - 0.65) / 0.06)));
