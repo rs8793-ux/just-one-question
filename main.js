@@ -551,7 +551,6 @@ function placeAskInput() {
 function setQuestion(k) {
   state.q = k; const q = Q[k];
   $$('.chip').forEach(c => c.classList.toggle('on', !state.custom && c.dataset.q === k));
-  $('#capEmoji').innerHTML = ic(state.custom && state.q === 'text' ? 'text' : q.icon); $('#capLabel').textContent = q.label; $('#capWh').textContent = `${whTxt(q.wh)} Wh per answer`;
   drawBubble(q.prompt, state.asked ? q.partial + '…' : null); bubble.userData.last = undefined;
   renderWater(); renderAnswer(); renderG4();
   $('#vSearch').innerHTML = viz.search(k);
@@ -736,7 +735,6 @@ function tick() {
 
   $$('.step').forEach(s => { const v = p >= +s.dataset.a && p <= +s.dataset.b; if (v !== s.classList.contains('vis')) { s.classList.toggle('vis', v); if (v) replay(s); else s.classList.remove('play'); } });
   rain(performance.now(), c.id === 'world' && !reduceMotion);
-  $('#capsule').classList.toggle('on', p > 0.08 && p < 0.78);
   $$('.rail i').forEach(i => { const ip = +i.dataset.p; i.classList.toggle('now', Math.abs(p - ip) < 0.055); i.classList.toggle('done', p > ip + 0.055); });
   const ni = p < 0.42 ? 0 : p < 0.64 ? 1 : p < 0.89 ? 2 : 3; $$('nav a').forEach((a, i) => a.classList.toggle('on', p > 0.08 && i === ni));
 
