@@ -553,7 +553,7 @@ function setQuestion(k) {
   $$('.chip').forEach(c => c.classList.toggle('on', !state.custom && c.dataset.q === k));
   $('#capEmoji').innerHTML = ic(state.custom && state.q === 'text' ? 'text' : q.icon); $('#capLabel').textContent = q.label; $('#capWh').textContent = `${whTxt(q.wh)} Wh per answer`;
   drawBubble(q.prompt, state.asked ? q.partial + '…' : null); bubble.userData.last = undefined;
-  renderG1(); renderWater(); renderAnswer(); renderG4();
+  renderWater(); renderAnswer(); renderG4();
   $('#vSearch').innerHTML = viz.search(k);
 }
 $$('.chip').forEach(c => c.addEventListener('click', () => { Object.keys(Q).forEach(key => Object.assign(Q[key], ORIG[key])); state.custom = false;
@@ -561,16 +561,6 @@ $$('.chip').forEach(c => c.addEventListener('click', () => { Object.keys(Q).forE
 $('#send').addEventListener('click', () => { ask_(); scrollToP(0.13); });
 $$('nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ask_(); scrollToP(+a.dataset.go); }));
 function scrollToP(p) { scrollTo({ top:p * (document.documentElement.scrollHeight - innerHeight), behavior:reduceMotion ? 'auto' : 'smooth' }); }
-function renderG1() {
-  const q = Q[state.q];
-  $('#g1q').textContent = `Your ${q.short} used about as much electricity as…`;
-  $('#g1').innerHTML = q.g1.map((t, i) => { let cls = 'opt'; if (state.g1 !== null) { if (i === q.g1ok) cls += ' right'; if (i === state.g1) cls += ' pick' + (i === q.g1ok ? '' : ' wrong'); }
-    const tag = state.g1 === null ? '' : i === q.g1ok ? '<span class="tag2" style="color:#2E8B6A">Correct</span>' : i === state.g1 ? '<span class="tag2" style="color:#E4432E">Not quite</span>' : '';
-    return `<button class="${cls}" data-i="${i}"><span class="dot"></span>${t}${tag}</button>`; }).join('');
-  $$('#g1 .opt').forEach(b => b.addEventListener('click', () => { state.g1 = +b.dataset.i; renderG1(); renderRecap(); }));
-  const max = Math.max(13, q.wh);
-  $('#g1bars').innerHTML = state.g1 === null ? '' : `Your question: ${whTxt(q.wh)} Wh<div class="b me" style="width:${Math.max(1, q.wh / max * 100)}%"></div>Phone charge: about 13 Wh<div class="b" style="width:${13 / max * 100}%"></div>` + (q.wh > 13 ? `That is about ${fmt(q.wh / 13)} phone charges.` : '');
-}
 function renderWater() {
   const q = Q[state.q]; $$('.toggle button').forEach(b => b.classList.toggle('on', b.dataset.w === state.water));
   $('#vBottle').innerHTML = viz.bottle(q, state.water);
@@ -597,7 +587,6 @@ function renderAnswer() { const q = Q[state.q];
 function renderRecap() {
   const q = Q[state.q], short = s => s.replace('A LED bulb for about ', 'LED ').replace('About ', '');
   const rows = [
-    ['Electricity of one answer', state.g1 === null ? '–' : short(q.g1[state.g1]), short(q.g1[q.g1ok]), state.g1 === null ? null : state.g1 === q.g1ok],
     ['Pools, one data center, one year', state.g2 === null ? '–' : fmt(state.g2), '1,530', state.g2 === null ? null : Math.abs(state.g2 - 1530) < 300],
     ['Town water to one company', state.g3 === null ? '–' : state.g3 + '%', '~33%', state.g3 === null ? null : Math.abs(state.g3 - 33) <= 7],
     ['Your questions per day', String(state.g4), 'Your call', null],

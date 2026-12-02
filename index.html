@@ -63,12 +63,6 @@
   <div id="vSearch" class="viz"></div>
   <div class="src">Google 2009 (0.3 Wh per search); OpenAI 2025 (0.34 Wh); Microsoft Research 2025 (long reasoning, 3.9 Wh); MIT Technology Review 2025 (image 1.2 Wh, 5-second video 944 Wh).</div>
 </section>
-<section class="step card right" data-a="0.21" data-b="0.30">
-  <div class="q">Your guess 1 of 6</div>
-  <h3 id="g1q">Your question used about as much electricity as…</h3>
-  <div id="g1"></div>
-  <div class="bars" id="g1bars"></div>
-</section>
 
 <section class="step left wide" data-a="0.32" data-b="0.40">
   <h2>Before any question:<br>training</h2><hr>
@@ -97,7 +91,7 @@
   <div id="vSource" class="viz"></div>
 </section>
 <section class="step card right" data-a="0.55" data-b="0.64">
-  <div class="q">Your guess 2 of 6</div>
+  <div class="q">Your guess 1 of 5</div>
   <h3>How many Olympic pools did that one data center use in a year?</h3>
   <div class="slider"><input type="range" id="g2" min="0" max="3000" step="10" value="300" aria-label="Your guess in pools"><div class="truth" id="g2t" style="left:51%"><b>Real: 1,530</b></div></div>
   <div class="ticks"><span>0</span><span id="g2v">You: 300</span><span>3,000</span></div>
@@ -112,7 +106,7 @@
   <div class="src">Siting: Lincoln Institute 2025; Data Center Knowledge. The Dalles: OPB, January 2026. People-equivalent: 82 gallons per person per day (EPA).</div>
 </section>
 <section class="step card right" data-a="0.65" data-b="0.715">
-  <div class="q">Your guess 3 of 6</div>
+  <div class="q">Your guess 2 of 5</div>
   <h3>What share of this town's water goes to one company?</h3>
   <div class="slider"><input type="range" id="g3" min="0" max="100" value="10" aria-label="Your guess in percent"><div class="truth" id="g3t" style="left:33%"><b>Real: about 33%</b></div></div>
   <div class="ticks"><span>0%</span><span id="g3v">You: 10%</span><span>100%</span></div>
@@ -147,7 +141,7 @@
   <div class="src">Epoch AI Frontier Data Centers, November 2026 (IT power, ±40%). 1 MW all year ≈ 812 US homes (EIA).</div>
 </section>
 <section class="step card right low" data-a="0.79" data-b="0.88">
-  <div class="q">Your guess 4 of 6</div>
+  <div class="q">Your guess 3 of 5</div>
   <h3>How many questions do you ask an AI each day?</h3>
   <div class="slider"><input type="range" id="g4" min="0" max="50" value="15" aria-label="Questions per day"></div>
   <div class="ticks"><span>0</span><span id="g4v">You: 15</span><span>50</span></div>
@@ -160,19 +154,19 @@
     <div class="card static"><div class="q">Your guesses</div><div id="recap"></div></div>
   </div>
   <div class="card static chart">
-    <div class="q">Your guess 5 of 6</div>
+    <div class="q">Your guess 4 of 5</div>
     <h3>Since 2019, did Google's emissions go up or down?</h3>
     <div class="row"><button class="go small ghost" data-g5="down">Down</button><button class="go small ghost" data-g5="up">Up</button></div>
     <div id="g5out" hidden>
       <h3 class="huge">They promised net zero by 2030. Their emissions went the other way.</h3>
       <svg id="emis" viewBox="0 0 552 330"></svg>
       <div class="src">Index: each company's baseline year = 100 (Google and Amazon 2019, Microsoft and Meta 2020). Sources: company sustainability reports 2024–2026. Amazon's pledge is net zero by 2040; its 2019–2021 values use an older method.</div>
-      <p class="g6"><b>Guess 6 of 6:</b> which of OpenAI, Anthropic or xAI publishes an audited carbon inventory? <span>None of them, as of 2026.</span></p>
+      <p class="g6"><b>Guess 5 of 5:</b> which of OpenAI, Anthropic or xAI publishes an audited carbon inventory? <span>None of them, as of 2026.</span></p>
     </div>
   </div>
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=25"></script>
+<script type="module" src="main.js?v=26"></script>
 </body>
 </html>
