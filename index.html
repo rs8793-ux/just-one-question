@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -39,7 +39,7 @@
 <!-- ======= overlay steps (visibility driven by scroll progress) ======= -->
 <section class="step hero" data-a="0" data-b="0.05">
   <form class="askForm" id="askForm" autocomplete="off"><label for="askIn" class="sr">Type your question</label>
-    <input id="askIn" maxlength="56" value="Two eggs. Any lunch ideas?" spellcheck="false"><button type="submit" aria-label="Send your question"></button></form>
+    <input id="askIn" maxlength="56" value="" placeholder="Type your question here…" spellcheck="false"><button type="submit" aria-label="Send your question"></button></form>
   <p class="hint" id="kindHint">Type any question, then press Enter.</p>
   <button class="scrollCue" id="send" aria-label="Send the question and scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg></button>
 </section>
