@@ -403,14 +403,20 @@ const GLYPHS = {
   dots: g => { g.fillStyle = '#14275E'; [[42, 42], [86, 42], [42, 86], [86, 86]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); }); },
   waves: g => { g.strokeStyle = '#fff'; g.lineWidth = 10; g.lineCap = 'round'; [48, 82].forEach(y => { g.beginPath(); g.moveTo(18, y); for (let x = 18; x <= 110; x += 2) g.lineTo(x, y + Math.sin((x - 18) / 15) * 8); g.stroke(); }); },
 };
-const tileCol = { n:0x1C3270, b:0x4C82D4, l:0xA8CCEE };
+const tileCol = { n:0x24467F, b:0x6FA8DF, l:0x9DCDF2 };
+const glyphCol = { n:'#FFFFFF', b:'#FFFFFF', l:'#24467F' };
 const tiles = [];
-[['sail','l',-8.6,2.6,-1.2,-.12],['knot','n',-5.4,3.3,-0.6,-.06],['spark','b',-2.2,3.0,-1.0,.05],['ai','l',1.0,3.2,-0.8,-.03],['loop','b',4.2,3.0,-0.9,.08],['hblock','n',9.6,1.4,-0.4,.14],
- ['aster','l',-7.2,-2.9,-0.6,.1],['cube','n',-4.0,-3.1,-0.3,-.05],['slash','b',-0.8,-3.3,-0.7,.03],['dots','l',2.4,-3.0,-0.5,-.07],['waves','b',5.6,-2.9,-0.8,.09],['spark','n',8.7,-2.4,-0.2,-.12],
- ['cube','b',-11.4,-0.4,-1.6,.2],['dots','n',11.8,-1.6,-1.4,-.18]].forEach(([gl, c, x, y, z, rz], i) => {
-  const t = new THREE.Group(); t.add(rbox(2.5, 2.5, 0.7, mat('tile' + c, tileCol[c], { r:0.55 }), 0.42));
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ transparent:true, map:canvasTex(128, 128, GLYPHS[gl]) })); f.position.z = 0.36; t.add(f);
-  t.rotation.set(0.12 * Math.sin(i), 0.18 * Math.cos(i * 2), rz); at(t, x, y, z, ask); tiles.push({ t, base:new THREE.Vector3(x, y, z), i });
+// [glyph or null, colour, x, y, z, size]  back layer (z ≈ -2) is blank tiles that give the stack depth
+[[null,'b',-11.2,-0.6,-2.2,3.8],[null,'n',-0.4,2.2,-2.0,3.0],[null,'l',8.6,2.6,-2.1,3.0],[null,'n',3.2,1.8,-2.3,3.0],
+ [null,'n',-5.4,-1.9,-2.1,3.4],[null,'b',5.4,-2.0,-2.2,3.2],[null,'n',11.2,-1.4,-2.0,3.2],[null,'l',-8.8,-3.6,-2.3,3.0],
+ ['knot','n',-6.0,3.2,-0.9,3.9],['spark','l',-2.4,2.8,-0.6,3.2],['ai','n',1.3,3.1,-1.0,3.6],['loop','l',5.0,3.0,-0.7,3.4],
+ ['sail','n',-9.6,1.0,-0.5,3.6],['hblock','n',10.0,0.8,-0.5,3.5],
+ ['aster','l',-7.2,-3.2,-0.8,3.6],['cube','n',-3.5,-3.5,-0.5,3.8],['slash','l',0.2,-3.1,-0.9,3.3],['dots','n',3.8,-3.4,-0.6,3.6],['waves','l',7.6,-3.1,-0.8,3.6]]
+ .forEach(([gl, c, x, y, z, s], i) => {
+  const t = new THREE.Group(); t.add(rbox(s, s, 1.0, mat('tile' + c, tileCol[c], { r:0.6 }), 0.5));
+  if (gl) { const f = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.6, s * 0.6), new THREE.MeshBasicMaterial({ transparent:true,
+    map:canvasTex(128, 128, g => { GLYPHS[gl](g); g.globalCompositeOperation = 'source-in'; g.fillStyle = glyphCol[c]; g.fillRect(0, 0, 128, 128); }) })); f.position.z = 0.51; t.add(f); }
+  t.rotation.set(0.05 * Math.sin(i * 1.7), 0.08 * Math.cos(i * 2.3), 0.025 * Math.sin(i * 3.1)); at(t, x, y, z, ask); tiles.push({ t, base:new THREE.Vector3(x, y, z), i, rot:t.rotation.clone() });
 });
 
 /* ---------- the globe (world chapter) ---------- */
@@ -485,7 +491,7 @@ const heat = Array.from({ length:70 }, () => { const s = new THREE.Sprite(new TH
    Camera path through the one model
    ========================================================= */
 const KEYS = [
-  { p:0.00, id:'hero',  pos:[0, 61.6, 44],   look:[0, 60.2, 4] },
+  { p:0.00, id:'hero',  pos:[0, 62.6, 41],   look:[0, 61.3, 4] },
   { p:0.13, id:'ov',    pos:[14, 62, 222],   look:[-16, 17, 0] },
   { p:0.25, id:'power', pos:[-10, 30, 78],   look:[-26, 8, -2] },
   { p:0.36, id:'heat',  pos:[12, 27, 50],    look:[4, 19.4, -3] },
@@ -526,7 +532,7 @@ function useTyped() {
   state.custom = true; Object.assign(Q[k], CUSTOM[k], { prompt:t }); setQuestion(k);
 }
 const KIND_TXT = { text:ic('text') + ' We will count this as one text answer.', image:ic('image') + ' We will count this as one AI image.', video:ic('video') + ' We will count this as one 5-second AI video.' };
-askIn.addEventListener('input', () => { const t = askIn.value.trim(); $('#kindHint').innerHTML = t ? KIND_TXT[kindOf(t)] + ' Press Enter to send.' : 'Type your own question, or pick one.';
+askIn.addEventListener('input', () => { const t = askIn.value.trim(); $('#kindHint').innerHTML = t ? KIND_TXT[kindOf(t)] + ' Press Enter to send.' : 'Type any question, then press Enter.';
   $$('.chip').forEach(c => c.classList.toggle('on', ORIG[c.dataset.q].prompt === t)); });
 askIn.addEventListener('focus', () => askForm.classList.add('focus')); askIn.addEventListener('blur', () => askForm.classList.remove('focus'));
 askForm.addEventListener('submit', e => { e.preventDefault(); ask_(); setTimeout(() => scrollToP(0.13), reduceMotion ? 0 : 1100); });
@@ -666,7 +672,9 @@ function tick() {
 
   // icon pile scatters as you dive in
   const spread = smooth(Math.min(1, Math.max(0, (p - 0.02) / 0.1)));
-  tiles.forEach(({ t, base, i }) => t.position.set(base.x * (1 + spread * 1.2), base.y + Math.sin(T * 0.8 + i) * 0.15 + Math.sign(base.y) * spread * 4, base.z + spread * 3));
+  tiles.forEach(({ t, base, i, rot }) => { const u = reduceMotion ? 1 : Math.min(1, Math.max(0, (since - 0.25 - (base.z < -1.5 ? 0 : 0.35) - i * 0.04) / 0.7)), e = easeBack(u);
+    t.scale.setScalar(Math.max(0.001, e)); t.position.set(base.x * (1 + spread * 1.2), base.y + Math.sin(T * 0.7 + i * 0.6) * 0.12 + Math.sign(base.y || 1) * spread * 4, base.z + (1 - e) * -4 + spread * 3);
+    t.rotation.set(rot.x + mouseLag.y * 0.12, rot.y + mouseLag.x * 0.18, rot.z); });
   ask.position.y = LV.roof + 28 + Math.sin(T * 0.6) * 0.25;
 
   // answer: streaming at the start, complete at the end; omelet appears in the kitchen
