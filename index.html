@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just One Question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<div id="tip" role="status"></div>
+
+<nav class="top">
+  <div class="brand"><b>Just One Question</b><span>by Jessi Sun</span></div>
+  <ul>
+    <li><a href="#" data-go="0.13">Inside your reply</a></li>
+    <li><a href="#" data-go="0.47">How it works</a></li>
+    <li><a href="#" data-go="0.71">The bigger picture</a></li>
+    <li><a href="#" data-go="0.95">Your answer</a></li>
+  </ul>
+</nav>
+
+<div class="rail" aria-hidden="true">
+  <i data-p="0.25" data-l="Power"></i><i data-p="0.36" data-l="Heat"></i><i data-p="0.47" data-l="Cooling"></i>
+  <i data-p="0.59" data-l="Water"></i><i data-p="0.69" data-l="Next door"></i><i data-p="0.745" data-l="The tap"></i><i data-p="0.83" data-l="World"></i><i data-p="0.95" data-l="Answer"></i>
+</div>
+
+<div class="capsule" id="capsule"><i id="capEmoji">🍳</i><span id="capLabel">A lunch idea</span><em id="capWh">0.34 Wh per answer</em></div>
+
+<!-- ======= overlay steps (visibility driven by scroll progress) ======= -->
+<section class="step hero" data-a="0" data-b="0.05">
+  <h1>How much water is one question?</h1>
+  <div class="chips" role="group" aria-label="Pick a question">
+    <button class="chip on" data-q="text">🍳 Two eggs. Any lunch ideas?</button>
+    <button class="chip" data-q="image">🖼 Draw my cat as an astronaut</button>
+    <button class="chip" data-q="video">🎬 Make a 5-second video of it</button>
+  </div>
+  <form class="askForm" id="askForm" autocomplete="off"><label for="askIn" class="sr">Type your question</label>
+    <input id="askIn" maxlength="56" value="Two eggs. Any lunch ideas?" spellcheck="false"><button type="submit" aria-label="Send your question"></button></form>
+  <p class="hint" id="kindHint">Type your own question, or pick one. Every number in this story changes with it.</p>
+  <button class="go" id="send">Send it, then scroll</button>
+</section>
+
+<section class="step left" data-a="0.09" data-b="0.17">
+  <h2>Inside<br>your reply</h2><hr>
+  <p>Your answer is loading. Follow your question into the building that writes it.</p>
+  <div class="layers">
+    <span><i style="background:#E4502F"></i>Roof: cooling towers</span>
+    <span><i style="background:#DDE3EA"></i>Cooling plant</span>
+    <span><i style="background:#14275E"></i>GPU hall</span>
+    <span><i style="background:#F08A3C"></i>Power</span>
+    <span><i style="background:#7EC3F0"></i>Water</span>
+  </div>
+  <p class="muted">Hover any part of the model.</p>
+</section>
+
+<section class="step left wide" data-a="0.21" data-b="0.29">
+  <h2>One question vs<br>one Google search</h2><hr>
+  <p class="lead">How long could a 9 W LED bulb shine on the same electricity?</p>
+  <div id="vSearch" class="viz"></div>
+  <div class="src">Google 2009 (0.3 Wh per search); OpenAI 2025 (0.34 Wh); Microsoft Research 2025 (long reasoning, 3.9 Wh); MIT Technology Review 2025 (image 1.2 Wh, 5-second video 944 Wh).</div>
+</section>
+<section class="step card right" data-a="0.21" data-b="0.30">
+  <div class="q">Your guess 1 of 6</div>
+  <h3 id="g1q">Your question used about as much electricity as…</h3>
+  <div id="g1"></div>
+  <div class="bars" id="g1bars"></div>
+</section>
+
+<section class="step left wide" data-a="0.32" data-b="0.40">
+  <h2>Before any question:<br>training</h2><hr>
+  <p class="lead">These same racks first spent months teaching the model. Electricity for one training run, shown as US homes powered for a whole year.</p>
+  <div id="vTrain" class="viz"></div>
+  <div class="src">Patterson et al. 2021 (GPT-3, 1,287 MWh); Meta model card 2024 (Llama 3.1 405B, upper estimate); GPT-4 is an outside estimate of 50–62 GWh, never confirmed by OpenAI. US home: 10,791 kWh a year (EIA).</div>
+</section>
+
+<section class="step left wide" data-a="0.43" data-b="0.51">
+  <h2>Why water?</h2><hr>
+  <div class="why">
+    <div><b>⚡</b>Chips turn power into heat</div><span>›</span>
+    <div><b>💧</b>Water carries the heat to the roof</div><span>›</span>
+    <div><b>☁️</b>It evaporates and is gone</div>
+  </div>
+  <p class="lead" id="bottleLead">How much water did your question use?</p>
+  <div class="toggle" role="group"><button class="on" data-w="site">At the data center</button><button data-w="plant">+ at the power plant</button></div>
+  <div id="vBottle" class="viz"></div>
+  <div class="src" id="bottleSrc"></div>
+</section>
+
+<section class="step left wide" data-a="0.55" data-b="0.63">
+  <h2>One data center,<br>one day</h2><hr>
+  <div id="vDay" class="viz"></div>
+  <div class="src">Google's Council Bluffs, Iowa site used 1.01 billion gallons in 2024 (Google 2025 Environmental Report): about 21 million 500 mL bottles a day. Home use: 82 gallons per person per day (EPA). Blue tiles on the model: <b id="poolCount">0</b> Olympic pools a year.</div>
+  <div id="vSource" class="viz"></div>
+</section>
+<section class="step card right" data-a="0.55" data-b="0.64">
+  <div class="q">Your guess 2 of 6</div>
+  <h3>How many Olympic pools did that one data center use in a year?</h3>
+  <div class="slider"><input type="range" id="g2" min="0" max="3000" step="10" value="300" aria-label="Your guess in pools"><div class="truth" id="g2t" style="left:51%"><b>Real: 1,530</b></div></div>
+  <div class="ticks"><span>0</span><span id="g2v">You: 300</span><span>3,000</span></div>
+  <button class="go small" data-lock="g2">Lock in my guess</button>
+</section>
+
+<section class="step left wide" data-a="0.65" data-b="0.715">
+  <h2>Why build it<br>next to a town?</h2><hr>
+  <p class="lead">Data centers follow the power lines. Towns already have them, plus land, water and tax breaks to offer.</p>
+  <div id="vTown" class="viz"></div>
+  <div class="chipsRow"><span class="pill red">Water rates +99% by 2036</span><span class="pill">Google: 12% of town water in 2012, ~33% in 2024</span></div>
+  <div class="src">Siting: Lincoln Institute 2025; Data Center Knowledge. The Dalles: OPB, January 2026. People-equivalent: 82 gallons per person per day (EPA).</div>
+</section>
+<section class="step card right" data-a="0.65" data-b="0.715">
+  <div class="q">Your guess 3 of 6</div>
+  <h3>What share of this town's water goes to one company?</h3>
+  <div class="slider"><input type="range" id="g3" min="0" max="100" value="10" aria-label="Your guess in percent"><div class="truth" id="g3t" style="left:33%"><b>Real: about 33%</b></div></div>
+  <div class="ticks"><span>0%</span><span id="g3v">You: 10%</span><span>100%</span></div>
+  <button class="go small" data-lock="g3">Lock in my guess</button>
+  <div class="cases">
+    <div><b>🏠 Newton County, Georgia</b>A family 1,000 ft from a Meta site says their well filled with sediment.</div>
+    <div><b>🏭 Memphis, Tennessee</b>35 gas turbines seen at xAI. Only 15 disclosed.</div>
+    <div><b>🌵 Querétaro, Mexico</b>One permit = 24% of the town's water, in drought.</div>
+  </div>
+</section>
+
+<section class="step right tapstory card" data-a="0.725" data-b="0.775">
+  <div class="q">A true story from Mansfield, Georgia</div>
+  <h2>Next door,<br>the tap runs dry</h2><hr>
+  <div class="timeline">
+    <div><b>2018</b>Meta starts building a data center about 1,000 feet from Beverly and Jeff Morris's home.</div>
+    <div><b>Then</b>Sediment builds up in their well. Appliances break. Their kitchen and bathroom taps run dry.</div>
+    <div><b>2025</b><span>The county says the data center uses about <em>10%</em> of all its water. Water rates will rise <em>33%</em> in two years.</span></div>
+    <div><b>2026</b>Four families sue, saying blasting and digging pushed sediment into the aquifer. Meta says its study found an effect "unlikely".</div>
+  </div>
+  <div class="src">The New York Times, "Their Water Taps Ran Dry When Meta Built Next Door," July 2025; Marketplace, August 2025; AJC and WSB-TV, September 2026. The lawsuit's claims are allegations.</div>
+</section>
+<section class="step center" data-a="0.79" data-b="0.87">
+  <h2 class="big">Now add up every question.</h2>
+  <div class="counter"><div><b id="cQ">0</b><span>questions to ChatGPT since you opened this page</span></div><div><b id="cW">0</b><span>500 mL bottles of water, at the data center</span></div><div><b id="cE">0 kWh</b><span>electricity</span></div></div>
+  <div id="vRain" class="rain" aria-hidden="true"></div>
+</section>
+<section class="step card left low" data-a="0.79" data-b="0.88">
+  <div class="q">The biggest AI data centers</div>
+  <h3>Each one, if run at full power for a year, uses as much electricity as…</h3>
+  <div id="vRank" class="viz"></div>
+  <div class="src">Epoch AI Frontier Data Centers, November 2026 (IT power, ±40%). 1 MW all year ≈ 812 US homes (EIA).</div>
+</section>
+<section class="step card right low" data-a="0.79" data-b="0.88">
+  <div class="q">Your guess 4 of 6</div>
+  <h3>How many questions do you ask an AI each day?</h3>
+  <div class="slider"><input type="range" id="g4" min="0" max="50" value="15" aria-label="Questions per day"></div>
+  <div class="ticks"><span>0</span><span id="g4v">You: 15</span><span>50</span></div>
+  <p id="g4out"></p>
+</section>
+
+<section class="step finale" data-a="0.91" data-b="1.01">
+  <div class="fcol">
+    <div class="card static" id="answerCard"></div>
+    <div class="card static"><div class="q">Your guesses</div><div id="recap"></div></div>
+  </div>
+  <div class="card static chart">
+    <div class="q">Your guess 5 of 6</div>
+    <h3>Since 2019, did Google's emissions go up or down?</h3>
+    <div class="row"><button class="go small ghost" data-g5="down">Down</button><button class="go small ghost" data-g5="up">Up</button></div>
+    <div id="g5out" hidden>
+      <h3 class="huge">They promised net zero by 2030. Their emissions went the other way.</h3>
+      <svg id="emis" viewBox="0 0 552 330"></svg>
+      <div class="src">Index: each company's baseline year = 100 (Google and Amazon 2019, Microsoft and Meta 2020). Sources: company sustainability reports 2024–2026. Amazon's pledge is net zero by 2040; its 2019–2021 values use an older method.</div>
+      <p class="g6"><b>Guess 6 of 6:</b> which of OpenAI, Anthropic or xAI publishes an audited carbon inventory? <span>None of them, as of 2026.</span></p>
+    </div>
+  </div>
+</section>
+
+<div id="scroller"></div>
+<script type="module" src="main.js?v=22"></script>
+</body>
+</html>
