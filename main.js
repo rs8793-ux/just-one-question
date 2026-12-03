@@ -465,15 +465,15 @@ const ledX = []; for (const r of ROWS) for (const x of RACK_X) for (let k = 0; k
 const mouseLag = new THREE.Vector2();
 
 const TAGS = [
-  [ask, [0, 4.6, 0], 'Scene 1:', 'Your question', ['ov']],
-  [yard, [0, 15, -6], 'Scene 2:', 'Grid and backup power', ['ov', 'power']],
-  [L1, [-19, 5.6, 8], 'Scene 3:', 'Power distribution', ['ov', 'power']],
-  [L2, [-19, 5.6, 8], 'Scene 4:', 'GPU hall', ['ov', 'heat']],
-  [L3, [-19, 5.6, 8], 'Scene 5:', 'Cooling plant', ['ov', 'cool']],
-  [L4, [0, 13, 0], 'Scene 6:', 'Cooling towers', ['ov', 'cool']],
-  [L0, [-19, 5.6, 8], 'Scene 7:', 'Water in, water out', ['ov', 'water']],
-  [plant, [0, 18, 0], 'Scene 8:', 'Power plant', ['ov']],
-  [town, [0, 11, -8], 'Scene 9:', 'The town next door', ['ov', 'town']],
+  [ask, [0, 4.6, 0], 'Scene 1:', 'Your question', ['ov', 'epi', 'epi']],
+  [yard, [0, 15, -6], 'Scene 2:', 'Grid and backup power', ['ov', 'epi', 'power']],
+  [L1, [-19, 5.6, 8], 'Scene 3:', 'Power distribution', ['ov', 'epi', 'power']],
+  [L2, [-19, 5.6, 8], 'Scene 4:', 'GPU hall', ['ov', 'epi', 'heat']],
+  [L3, [-19, 5.6, 8], 'Scene 5:', 'Cooling plant', ['ov', 'epi', 'cool']],
+  [L4, [0, 13, 0], 'Scene 6:', 'Cooling towers', ['ov', 'epi', 'cool']],
+  [L0, [-19, 5.6, 8], 'Scene 7:', 'Water in, water out', ['ov', 'epi', 'water']],
+  [plant, [0, 18, 0], 'Scene 8:', 'Power plant', ['ov', 'epi', 'epi']],
+  [town, [0, 11, -8], 'Scene 9:', 'The town next door', ['ov', 'epi', 'town']],
   [kit, [0, 8.6, 0], 'Scene 10:', 'A neighbor\u2019s kitchen', ['tap', 'answer']],
 ];
 const tagObjs = TAGS.map(([p, pos, a, b, show]) => { const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = `<b>${a}</b>${b}`; const o = new CSS2DObject(d); o.position.set(...pos); p.add(o); return { d, show }; });
@@ -502,8 +502,8 @@ const KEYS = [
   { p:0.83, id:'world', pos:[0, 20, 300],    look:[0, -80, 0] },
   { p:0.95, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
   { p:1.00, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
-  { p:1.08, id:'epi',   pos:[-72, 34, 300],  look:[-72, -86, 0] },
-  { p:1.20, id:'epi',   pos:[-72, 34, 300],  look:[-72, -86, 0] },
+  { p:1.08, id:'epi',   pos:[2, 58, 196],   look:[-24, 16, 0] },
+  { p:1.20, id:'epi',   pos:[2, 58, 196],   look:[-24, 16, 0] },
 ];
 const V = a => new THREE.Vector3(...a), smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
 function camAt(p) {
@@ -511,7 +511,7 @@ function camAt(p) {
   const A = KEYS[i], B = KEYS[i + 1]; let t = (p - A.p) / (B.p - A.p); t = smooth(Math.min(1, Math.max(0, (t - 0.22) / 0.56)));
   // arc upward between close-ups so the move reads as zoom out, then zoom in
   const pos = V(A.pos).lerp(V(B.pos), t), dist = V(A.pos).distanceTo(V(B.pos));
-  if (![A.id, B.id].some(k => k === 'world' || k === 'epi')) pos.add(new THREE.Vector3(0, Math.sin(t * Math.PI) * dist * 0.18, Math.sin(t * Math.PI) * dist * 0.35));
+  if (![A.id, B.id].some(k => k === 'world')) pos.add(new THREE.Vector3(0, Math.sin(t * Math.PI) * dist * 0.18, Math.sin(t * Math.PI) * dist * 0.35));
   return { pos, look:V(A.look).lerp(V(B.look), t), id:t < 0.5 ? A.id : B.id, t };
 }
 const bump = (p, a, b, f = 0.04) => Math.min(1, Math.max(0, (p - a + f) / f), Math.max(0, (b + f - p) / f));
@@ -611,19 +611,17 @@ $('#vTrain').innerHTML = viz.training(); $('#vDay').innerHTML = viz.day(); $('#v
 const rain = viz.startRain($('#vRain'));
 const EPI_BOTTLES = 83, EPI_SITE = 17;   // see the estimate note in index.html / 调研报告.md
 /* 3D: the same 83 bottles drop onto the side of the globe that faces the camera */
-const epiGroup = new THREE.Group(); at(epiGroup, 0, -92, 0, scene);
+const epiGroup = new THREE.Group(); world.add(epiGroup);
 const epiBottles = new THREE.InstancedMesh(bottleGeo, new THREE.MeshStandardMaterial({ color:0xFFFFFF, roughness:0.25, transparent:true, opacity:0.95 }), EPI_BOTTLES);
 epiBottles.visible = false; epiGroup.add(epiBottles);
-const EPI_DOT = (() => { const axis = new THREE.Vector3(0.05, 0.62, 0.78).normalize(), up = new THREE.Vector3(0, 1, 0), cap = 1 - Math.cos(0.62);
-  const q0 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis), out = [], c = new THREE.Color();
-  for (let i = 0; i < EPI_BOTTLES; i++) { const a = Math.acos(1 - (i + 0.5) / EPI_BOTTLES * cap), az = i * 2.39996;
-    const n = new THREE.Vector3(Math.sin(a) * Math.cos(az), Math.sin(a) * Math.sin(az), Math.cos(a)).applyQuaternion(q0);
-    const pos = n.clone().multiplyScalar(GR + 0.1), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 8, 70 + Math.random() * 20, (Math.random() - 0.5) * 8));
-    const rot = new THREE.Quaternion().setFromUnitVectors(up, n), spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
+const EPI_DOT = (() => { const out = [], c = new THREE.Color(), COLS = 21;
+  for (let i = 0; i < EPI_BOTTLES; i++) { const col = i % COLS, row = Math.floor(i / COLS);
+    const pos = new THREE.Vector3(-17 + col * 1.7, 0.15, 8.2 + row * 1.6), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 10, 45 + Math.random() * 25, (Math.random() - 0.5) * 6));
+    const rot = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.random() * 6.28, 0)), spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
     out.push({ pos, top, rot, spin, t0:(i / EPI_BOTTLES) * 0.68 });
     epiBottles.setColorAt(i, c.setHex(i < EPI_SITE ? 0x4FA3E3 : 0x9AA9C8)); }
   epiBottles.instanceColor.needsUpdate = true; return out; })();
-const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(4.6, 4.6, 4.6), _es0 = new THREE.Vector3(0, 0, 0);
+const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(2.8, 2.8, 2.8), _es0 = new THREE.Vector3(0, 0, 0);
 let epiT0 = null;
 $('#epiBottles').innerHTML = Array.from({ length:EPI_BOTTLES }, (_, i) => `<i style="--i:${i}">${viz.ICON.bottle(1, i < EPI_SITE ? '#4FA3E3' : '#9AA9C8')}</i>`).join('');
 fillIcons(); setQuestion('text'); renderRecap();
@@ -670,7 +668,7 @@ function tick() {
   ask.visible = since > 0.2;
 
   // world chapter: the whole model shrinks onto the globe
-  const wf = Math.max(smooth(bump(p, 0.80, 0.875, 0.03)), smooth(Math.min(1, Math.max(0, (p - 1.02) / 0.05))));
+  const wf = smooth(bump(p, 0.80, 0.875, 0.03));
   world.scale.setScalar(1 - wf * 0.95); world.position.set(0, -wf * 34, 0);
   globe.visible = wf > 0.001; globe.scale.setScalar(Math.max(0.001, wf)); globe.rotation.y = -0.9 + T * 0.03;
   hubSprites.forEach((s, i) => s.scale.setScalar((5 + s.userData.s * 6) * (1 + 0.15 * Math.sin(T * 2 + i))));
@@ -723,14 +721,14 @@ function tick() {
       const [bx, by, bz] = BOT[i], [rx, ry, h] = bRand[i];
       ps.set(bx + rx * (1 - u) * 0.3, by + (1 - easeBounce(u)) * h, bz); e3.set((1 - u) * rx, ry * (1 - u) + i * 0.3, (1 - u) * rx * 0.5); qt.setFromEuler(e3);
       m4.compose(ps, qt, sc); bottles.setMatrixAt(i, m4); }
-    bottles.instanceMatrix.needsUpdate = true; pileTag.element.style.opacity = shown > BOT.length * 0.6 && wf < 0.05 ? 1 : 0; }
+    bottles.instanceMatrix.needsUpdate = true; pileTag.element.style.opacity = shown > BOT.length * 0.6 && wf < 0.05 && p < 1.02 ? 1 : 0; }
   // water chapter: pool tiles fill in, tanks draw down
   const wk = smooth(Math.min(1, Math.max(0, (p - 0.53) / 0.07)));
   pools.count = Math.round(POOLS * wk);
   tanks.forEach((t, i) => { t.scale.y = 1 - 0.5 * wk * (0.6 + i * 0.2); t.position.y = 0.1 + 2.3 * t.scale.y; });
   // town chapter: bars grow, wells drop
   const tk = smooth(Math.min(1, Math.max(0, (p - 0.65) / 0.06)));
-  for (const [b, v, l] of [[bar12, 12, lab12], [bar33, 33, lab33]]) { b.scale.y = 0.01 + v * 0.22 * tk; b.position.y = b.scale.y / 2; l.position.y = 0.6; l.element.style.opacity = tk > 0.25 && wf < 0.05 ? 1 : 0; }
+  for (const [b, v, l] of [[bar12, 12, lab12], [bar33, 33, lab33]]) { b.scale.y = 0.01 + v * 0.22 * tk; b.position.y = b.scale.y / 2; l.position.y = 0.6; l.element.style.opacity = tk > 0.25 && wf < 0.05 && p < 1.02 ? 1 : 0; }
   wells.forEach(w => w.position.y = 0.58 - 0.5 * tk);
 
   // dollhouse: the kitchen roof lifts off when we go inside
@@ -745,7 +743,7 @@ function tick() {
   distTag.element.style.opacity = c.id === 'tap' || c.id === 'town' ? 1 : 0;
   faucetTag.element.style.opacity = c.id === 'tap' && nw > 0.9 ? 1 : 0;
   // tags
-  tagObjs.forEach(({ d, show }) => { d.style.opacity = show.includes(c.id) && Math.abs(c.t - Math.round(c.t)) < 0.2 ? 1 : 0; });
+  tagObjs.forEach(({ d, show }) => { d.style.opacity = show.includes(c.id) && (c.id === 'epi' || Math.abs(c.t - Math.round(c.t)) < 0.2) ? 1 : 0; });
 
   // live counter (world chapter)
   if (frame % 6 === 0) { const n = (performance.now() - state.t0) / 1000 * 2.5e9 / 86400; $('#cQ').textContent = fmt(n); $('#cE').textContent = fmt(n * Q.text.wh / 1000) + ' kWh'; $('#cW').textContent = fmt(n * Q.text.ml / 500); }
