@@ -621,7 +621,7 @@ const EPI_DOT = (() => { const out = [], c = new THREE.Color(), SP = 2.3, LH = 1
     const pos = new THREE.Vector3(px, py, pz), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 10, 45 + Math.random() * 25, (Math.random() - 0.5) * 6));
     const rot = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.random() * 6.28, 0)), spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
     out.push({ pos, top, rot, spin, t0:(i / EPI_BOTTLES) * 0.68 });
-    epiBottles.setColorAt(i, c.setHex(i >= EPI_BOTTLES - EPI_SITE ? 0x4FA3E3 : 0x9AA9C8));   // data-center bottles land last, on top }
+    epiBottles.setColorAt(i, c.setHex(i >= EPI_BOTTLES - EPI_SITE ? 0x4FA3E3 : 0x9AA9C8)); }   // data-center bottles land last, on top
   epiBottles.instanceColor.needsUpdate = true; return out; })();
 const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(4.2, 4.2, 4.2), _es0 = new THREE.Vector3(0, 0, 0);
 let epiT0 = null;
