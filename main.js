@@ -614,14 +614,16 @@ const EPI_BOTTLES = 83, EPI_SITE = 17;   // see the estimate note in index.html 
 const epiGroup = new THREE.Group(); world.add(epiGroup);
 const epiBottles = new THREE.InstancedMesh(bottleGeo, new THREE.MeshStandardMaterial({ color:0xFFFFFF, roughness:0.25, transparent:true, opacity:0.95 }), EPI_BOTTLES);
 epiBottles.visible = false; epiGroup.add(epiBottles);
-const EPI_DOT = (() => { const out = [], c = new THREE.Color(), COLS = 21;
-  for (let i = 0; i < EPI_BOTTLES; i++) { const col = i % COLS, row = Math.floor(i / COLS);
-    const pos = new THREE.Vector3(-17 + col * 1.7, 0.15, 8.2 + row * 1.6), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 10, 45 + Math.random() * 25, (Math.random() - 0.5) * 6));
+const EPI_DOT = (() => { const out = [], c = new THREE.Color(), SP = 2.3, LH = 1.26 * 4.2;
+  // a stepped pile: 8×5 on the ground, then 7×4, then 6×3 on top (bottom layer lands first)
+  const slots = []; for (let l = 0; l < 3; l++) for (let r = 0; r < 5 - l; r++) for (let x = 0; x < 8 - l; x++) slots.push([-7 + x * SP + l * SP / 2, 0.15 + l * LH, 7.2 + r * SP * 0.9 + l * SP * 0.45]);
+  for (let i = 0; i < EPI_BOTTLES; i++) { const [px, py, pz] = slots[i];
+    const pos = new THREE.Vector3(px, py, pz), top = pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 10, 45 + Math.random() * 25, (Math.random() - 0.5) * 6));
     const rot = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.random() * 6.28, 0)), spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6));
     out.push({ pos, top, rot, spin, t0:(i / EPI_BOTTLES) * 0.68 });
-    epiBottles.setColorAt(i, c.setHex(i < EPI_SITE ? 0x4FA3E3 : 0x9AA9C8)); }
+    epiBottles.setColorAt(i, c.setHex(i >= EPI_BOTTLES - EPI_SITE ? 0x4FA3E3 : 0x9AA9C8));   // data-center bottles land last, on top }
   epiBottles.instanceColor.needsUpdate = true; return out; })();
-const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(2.8, 2.8, 2.8), _es0 = new THREE.Vector3(0, 0, 0);
+const _ep = new THREE.Vector3(), _eq = new THREE.Quaternion(), _em = new THREE.Matrix4(), _es1 = new THREE.Vector3(4.2, 4.2, 4.2), _es0 = new THREE.Vector3(0, 0, 0);
 let epiT0 = null;
 $('#epiBottles').innerHTML = Array.from({ length:EPI_BOTTLES }, (_, i) => `<i style="--i:${i}">${viz.ICON.bottle(1, i < EPI_SITE ? '#4FA3E3' : '#9AA9C8')}</i>`).join('');
 fillIcons(); setQuestion('text'); renderRecap();
