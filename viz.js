@@ -69,18 +69,16 @@ export function day() {
     <div class="eq">= the home water use of <b>33,800 people</b></div>${grid(34, ICON.person('#4C82D4'), 'small')}<div class="legend">${ICON.person('#4C82D4')} = 1,000 people</div>`;
 }
 export function source() {
-  return `<div class="srcRow"><div><div class="mini">Where the cooling water comes from</div>${grid(20, i => i < 19 ? ICON.tap() : ICON.recycle(), 'small')}
-    <div class="legend">${ICON.tap()} drinking-quality water &nbsp; ${ICON.recycle()} recycled (under 5%)</div></div>
-    <div><div class="mini">New US data centers since 2022</div><div class="picto small">${['#E4432E', '#E4432E', '#4C82D4'].map((c, i) => `<i style="--i:${i}"><svg viewBox="0 0 16 20" class="ic"><path d="M8 1S1.5 9 1.5 13a6.5 6.5 0 0 0 13 0C14.5 9 8 1 8 1z" fill="${c}"/></svg></i>`).join('')}</div>
+  return `<div class="srcRow one"><div><div class="mini">New US data centers since 2022</div><div class="picto small">${['#E4432E', '#E4432E', '#4C82D4'].map((c, i) => `<i style="--i:${i}"><svg viewBox="0 0 16 20" class="ic"><path d="M8 1S1.5 9 1.5 13a6.5 6.5 0 0 0 13 0C14.5 9 8 1 8 1z" fill="${c}"/></svg></i>`).join('')}</div>
     <div class="legend"><b style="color:#E4432E">2 of 3</b> are in places already short of water</div></div></div>`;
 }
 
 /* ---------- Q4: the town ---------- */
 export function town() {
   return `<div class="why4">${[['electricity', 'Big power lines'], ['land', 'Cheap open land'], ['water', 'Water supply'], ['tax', 'Tax breaks']].map(([e, t]) => `<div><b>${ic(e)}</b>${t}</div>`).join('')}</div>
-    <div class="mini" style="margin-top:14px">The Dalles, Oregon: 16,000 people + one Google data center</div>
-    ${grid(28, i => ICON.person(i < 16 ? '#14275E' : '#E4432E'), 'small')}
-    <div class="legend">${ICON.person('#14275E')} 1,000 residents &nbsp; ${ICON.person('#E4432E')} the data center's water, counted as 1,000 more people</div>`;
+    <div class="mini" style="margin-top:14px">The Dalles, Oregon: how much of the town's water goes to Google</div>
+    <div class="donuts">${donut(12, '2012', '12%')}${donut(33, '2024', 'about 33%')}</div>
+    <div class="legend"><i class="sw g"></i>Google's data center &nbsp; <i class="sw t"></i>everyone else in town</div>`;
 }
 
 /* ---------- Q4: biggest AI data centers (1 icon = 50,000 homes) ---------- */
@@ -100,4 +98,54 @@ export function startRain(el, every = 520) {
     b.style.left = (8 + Math.random() * 84) + '%'; b.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
     el.appendChild(b); setTimeout(() => b.remove(), 3200);
   };
+}
+
+/* ---------- donut: one share of a whole ---------- */
+function donut(pct, year, lab) {
+  return `<figure class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="${year}: ${lab} of the town's water">
+    <circle cx="60" cy="60" r="46" class="dn-bg"/>
+    <circle cx="60" cy="60" r="46" class="dn-fg" pathLength="100" style="stroke-dasharray:${pct} 100"/>
+    <text x="60" y="58" class="dn-num">${pct}%</text><text x="60" y="76" class="dn-yr">${year}</text></svg></figure>`;
+}
+
+/* ---------- Sankey: where the cooling water goes (EESI: ~80% evaporates, rest to sewer; S&P/LBNL: <5% recycled) ---------- */
+function band(x0, y0, x1, y1, h) { const m = (x0 + x1) / 2;
+  return `M${x0} ${y0}C${m} ${y0},${m} ${y1},${x1} ${y1}L${x1} ${y1 + h}C${m} ${y1 + h},${m} ${y0 + h},${x0} ${y0 + h}Z`; }
+export function flow() {
+  return `<div class="mini">Where the cooling water goes</div>
+  <svg class="sankey" viewBox="0 0 560 214" role="img" aria-label="Over 95% of cooling water is drinking-quality water. About 80% evaporates and is gone; about 20% goes to the sewer.">
+    <defs><linearGradient id="skEv" x1="0" x2="1"><stop offset="0" stop-color="#4C82D4"/><stop offset="1" stop-color="#C9DDF2"/></linearGradient></defs>
+    <g class="sk-flows">
+      <path d="${band(158, 34, 290, 34, 142.5)}" fill="#4C82D4" opacity=".55"/>
+      <path d="${band(158, 182.5, 290, 176.5, 7.5)}" fill="#2FA36B" opacity=".7"/>
+      <path d="${band(300, 34, 432, 22, 120)}" fill="url(#skEv)" opacity=".85"/>
+      <path d="${band(300, 154, 432, 166, 30)}" fill="#9AA9C8" opacity=".7"/>
+    </g>
+    <rect x="150" y="34" width="8" height="142.5" rx="2" fill="#4C82D4"/><rect x="150" y="182.5" width="8" height="7.5" rx="2" fill="#2FA36B"/>
+    <rect x="290" y="34" width="10" height="150" rx="2" fill="#14275E"/>
+    <rect x="432" y="22" width="8" height="120" rx="2" fill="#4C82D4"/><rect x="432" y="166" width="8" height="30" rx="2" fill="#9AA9C8"/>
+    <text x="295" y="24" class="sk-mid">Cooling tower</text>
+    <text x="142" y="100" class="sk-l"><tspan class="sk-b">Drinking-quality</tspan><tspan x="142" dy="16">water, over 95%</tspan></text>
+    <text x="142" y="190" class="sk-l">Recycled, under 5%</text>
+    <text x="448" y="76" class="sk-r"><tspan class="sk-b">Evaporates,</tspan><tspan x="448" dy="16">gone: about 80%</tspan></text>
+    <text x="448" y="178" class="sk-r">To the sewer:</text><text x="448" y="194" class="sk-r">about 20%</text>
+  </svg>`;
+}
+
+/* ---------- line graph: Google's water use per year, in Olympic pools (2026 Environmental Report; 1 pool = 2,500 m³) ---------- */
+export function line() {
+  const pts = [[2021, 6900], [2022, 8400], [2023, 9600], [2024, 12300], [2025, 16500]];
+  const X = i => 48 + i * 78, Y = v => 22 + 140 * (1 - v / 18000);
+  const d = pts.map(([, v], i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v).toFixed(1)}`).join('');
+  const grid = [0, 6000, 12000, 18000].map(g => `<line x1="48" x2="372" y1="${Y(g)}" y2="${Y(g)}" class="ln-grid"/><text x="40" y="${Y(g) + 4}" class="ln-ax">${g ? fmt(g) : '0'}</text>`).join('');
+  return `<svg class="linechart" viewBox="0 0 390 196" role="img" aria-label="Google's water use rose from about 6,900 Olympic pools in 2021 to about 16,500 in 2025.">
+    ${grid}
+    <path d="${d}L${X(4)} ${Y(0)}L${X(0)} ${Y(0)}Z" class="ln-area"/>
+    <path d="${d}" class="ln" pathLength="1"/>
+    ${pts.map(([yr, v], i) => `<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${i === 4 ? 6 : 4.5}" class="ln-pt ${i === 4 ? 'last' : ''}" style="--i:${i}"/><text x="${X(i)}" y="188" class="ln-yr">${yr}</text>`).join('')}
+    <text x="${X(0)}" y="${Y(6900) - 12}" class="ln-val">6,900</text>
+    <text x="${X(4) - 4}" y="${Y(16500) - 12}" class="ln-val end">16,500</text>
+    <text x="${X(2)}" y="${Y(16500) + 4}" class="ln-note">×2.4 in 4 years</text>
+  </svg>
+  <div class="legend">Water Google used each year, in Olympic swimming pools</div>`;
 }

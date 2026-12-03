@@ -6,7 +6,7 @@
 <title>Just One Question</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -69,11 +69,8 @@
 
 <section class="step left wide" data-a="0.43" data-b="0.51">
   <h2>Why water?</h2><hr>
-  <div class="why">
-    <div><b><i class="jw" data-ic="electricity"></i></b>Chips turn power into heat</div><span>›</span>
-    <div><b><i class="jw" data-ic="water"></i></b>Water carries the heat to the roof</div><span>›</span>
-    <div><b><i class="jw" data-ic="evaporation"></i></b>It evaporates and is gone</div>
-  </div>
+  <p class="lead">Chips turn power into heat. Water carries the heat to a cooling tower on the roof, where most of it evaporates.</p>
+  <div id="vFlow" class="viz"></div>
   <p class="lead" id="bottleLead">How much water did your question use?</p>
   <div class="toggle" role="group"><button class="on" data-w="site">At the data center</button><button data-w="plant">+ at the power plant</button></div>
   <div id="vBottle" class="viz"></div>
@@ -96,7 +93,7 @@
   <h2>Why build it<br>next to a town?</h2><hr>
   <p class="lead">Data centers follow the power lines. Towns already have them, plus land, water and tax breaks to offer.</p>
   <div id="vTown" class="viz"></div>
-  <div class="chipsRow"><span class="pill red">Water rates +99% by 2036</span><span class="pill">Google: 12% of town water in 2012, ~33% in 2024</span></div>
+  <div class="chipsRow"><span class="pill red">Water rates +99% by 2036</span></div>
 </section>
 <section class="step card right" data-a="0.65" data-b="0.715">
   <div class="q">Your guess 2 of 3</div>
@@ -126,10 +123,15 @@
   <div class="counter"><div><b id="cQ">0</b><span>questions to ChatGPT since you opened this page</span></div><div><b id="cW">0</b><span>500 mL bottles of water, at the data center</span></div><div><b id="cE">0 kWh</b><span>electricity</span></div></div>
   <div id="vRain" class="rain" aria-hidden="true"></div>
 </section>
-<section class="step card left low" data-a="0.79" data-b="0.88">
+<section class="step card left low" data-a="0.79" data-b="0.83">
   <div class="q">The biggest AI data centers</div>
   <h3>Each one, if run at full power for a year, uses as much electricity as…</h3>
   <div id="vRank" class="viz"></div>
+</section>
+<section class="step card left low" data-a="0.83" data-b="0.88">
+  <div class="q">Google's water use, every year</div>
+  <h3>Every year, more questions. Every year, more water.</h3>
+  <div id="vLine" class="viz"></div>
 </section>
 <section class="step card right low" data-a="0.79" data-b="0.88">
   <div class="q">Your guess 3 of 3</div>
@@ -164,6 +166,7 @@
       <li>Bloomberg. (2025, May). Analysis of new U.S. data centers in water-stressed areas (WRI Aqueduct, DC Byte).</li>
       <li>Lincoln Institute of Land Policy. (2025). Data drain: The land and water impacts of data centers. <i>Land Lines</i>.</li>
       <li>Data Center Knowledge. Urban vs. rural: Why data centers are built where they are.</li>
+      <li>Environmental and Energy Study Institute (EESI). (2025). Data centers and water consumption (about 80% of withdrawn cooling water evaporates).</li>
       <li>OPB. (2026, January). Reporting on Google's water use in The Dalles, Oregon.</li>
       <li><i>The New York Times</i>. (2025, July). Their water taps ran dry when Meta built next door.</li>
       <li>Marketplace. (2025, August 11). Data centers are causing problems for their neighbors.</li>
@@ -187,6 +190,6 @@
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=37"></script>
+<script type="module" src="main.js?v=38"></script>
 </body>
 </html>

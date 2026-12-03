@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as viz from './viz.js?v=12';
+import * as viz from './viz.js?v=13';
 import { ic, fillIcons } from './icons.js?v=1';
 
 /* =========================================================
@@ -607,7 +607,7 @@ function renderRecap() { if (!$('#recap')) return;
   s.innerHTML = h;
 })();
 function replay(el) { if (!el || !el.classList.contains('vis')) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
-$('#vTrain').innerHTML = viz.training(); $('#vDay').innerHTML = viz.day(); $('#vSource').innerHTML = viz.source(); $('#vTown').innerHTML = viz.town(); $('#vRank').innerHTML = viz.rank();
+$('#vTrain').innerHTML = viz.training(); $('#vDay').innerHTML = viz.day(); $('#vSource').innerHTML = viz.source(); $('#vTown').innerHTML = viz.town(); $('#vRank').innerHTML = viz.rank(); $('#vFlow').innerHTML = viz.flow(); $('#vLine').innerHTML = viz.line();
 const rain = viz.startRain($('#vRain'));
 const EPI_BOTTLES = 83, EPI_SITE = 17;   // see the estimate note in index.html / 调研报告.md
 /* 3D: the same 83 bottles drop onto the side of the globe that faces the camera */
