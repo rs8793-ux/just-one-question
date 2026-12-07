@@ -33,8 +33,7 @@ export function search(qKey) {
     const lab = m >= 120 ? `${fmt(m / 60)} hours` : `${m < 10 ? m.toFixed(1) : fmt(m)} min`;
     return `<div class="hb ${k === qKey ? 'me' : ''} ${over ? 'over' : ''}"><span class="hl">${ic(e)} ${l}${k === qKey ? ' <em>yours</em>' : ''}</span>
       <span class="track"><span class="fill" style="--w:${w}%">${ICON.bulb()}</span></span><b>${lab}</b></div>`;
-  }).join('') + `</div><p class="note">A text answer and a Google search use about the same. A 5-second video uses as much as <b>2,800</b> text answers.</p>
-    <p class="srcnote"><b>Where these numbers come from:</b> 0.34 Wh is OpenAI's own figure (Sam Altman's blog, 2025). 0.3 Wh is Google's own figure (Google blog, 2009). They are company numbers, 16 years apart. Independent checks agree: Epoch AI (2025) estimates about 0.3 Wh for a typical ChatGPT (GPT-4o) answer, and Google measured 0.24 Wh for its Gemini AI (2025).</p>`;
+  }).join('') + `</div><p class="note">A text answer and a Google search use about the same. A 5-second video uses as much as <b>2,800</b> text answers.</p>`;
 }
 
 /* ---------- Q1: training a model (US homes for a year, 1 icon = 10 homes) ---------- */

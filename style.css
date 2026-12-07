@@ -344,3 +344,13 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 /* where a comparison's numbers come from */
 .srcnote{font-size:12px !important;line-height:1.5 !important;color:var(--muted) !important;margin:8px 0 0 !important;padding-top:8px;border-top:1px solid rgba(20,39,94,.12)}
 .srcnote b{color:var(--navy)}
+
+/* sources: each one lists the numbers on this site that come from it */
+.finale .cites{gap:10px}
+.cites > li::marker{font-weight:800;color:#EE7A45}
+.cites .uses{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.cites .uses li{font-size:12px;line-height:1.45;color:#23356a;padding-left:14px;position:relative}
+.cites .uses li::before{content:"→";position:absolute;left:0;color:#EE7A45;font-weight:800}
+.cites .uses b{color:#14275E}
+.cites .uses em{font-style:normal;font-weight:700}
+.convnote{font-size:12px !important;color:#23356a !important;margin:12px 0 0 !important;padding-top:10px;border-top:1px solid rgba(20,39,94,.12)}
