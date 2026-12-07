@@ -394,3 +394,41 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .sankey .sk-end{text-anchor:end}
 .sankey .sk-mid{font-size:22px;font-weight:800}
 .sankey .sk-sm{font-size:20px;fill:#2B5BA8;font-weight:600}
+
+/* presenting: wider left panels and larger text on laptop and projector screens */
+@media (min-width:821px){
+  .left{width:420px}
+  .left.wide{width:min(600px,44vw);padding:24px 26px 22px}
+  .left.low{width:min(540px,42vw);padding:24px 26px}
+  .right{width:400px}
+  .step h2{font-size:52px}
+  .step p{font-size:18px}
+  .card h3{font-size:23px}
+  .card .q,.tapstory .q{font-size:15px}
+  .mini{font-size:15.5px}
+  .legend{font-size:15px}
+  .ticks{font-size:15px}
+  .truth b{font-size:15px}
+  .bigLab{font-size:17px}
+  .note{font-size:17px !important}
+  .facts{font-size:17px}
+  .hb{grid-template-columns:210px 1fr 80px;font-size:15.5px}
+  .hb b{font-size:15.5px}
+  .plab b{font-size:15.5px}
+  .plab span{font-size:15px}
+  .rk b{font-size:15.5px}
+  .cases div,.cases b{font-size:15.5px}
+  .toggle button{font-size:15px}
+  .pill{font-size:15px}
+  .timeline div{font-size:16.5px}
+  .tapstory.card{width:460px}
+  .counter span{font-size:15.5px}
+  .why4 div{font-size:15px}
+  .finale .sum{font-size:18px !important}
+  .cites{font-size:15px}
+  .cites .uses li{font-size:14.5px}
+  .convnote{font-size:14.5px !important}
+  .epilogue{width:min(520px,calc(100% - 32px))}
+  .epiLine{font-size:18px !important}
+  .epiSplit{font-size:15.5px}
+}

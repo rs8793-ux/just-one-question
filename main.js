@@ -683,8 +683,10 @@ function tick() {
   camera.position.x += mouseLag.x * 2.2 * near; camera.position.y += mouseLag.y * 1.2 * near;
   camera.lookAt(c.look);
   // phones: the text panel fills the lower half, so lift the model into the upper half during the story
-  if (PHONE()) { const k = Math.max(Math.min(1, Math.max(0, (p - 0.03) / 0.05), Math.max(0, (0.92 - p) / 0.03)), Math.min(1, Math.max(0, (p - 1.03) / 0.03))); camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.22 * smooth(k), innerWidth, innerHeight); }
-  else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+  // how much a text panel is on screen: 0 at the hero and the summary, 1 in the story and the ending
+  const panelK = smooth(Math.max(Math.min(1, Math.max(0, (p - 0.03) / 0.05), Math.max(0, (0.92 - p) / 0.03)), Math.min(1, Math.max(0, (p - 1.03) / 0.03))));
+  if (PHONE()) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.22 * panelK, innerWidth, innerHeight);   // phones: model above the bottom panel
+  else camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.15 * panelK, 0, innerWidth, innerHeight);          // desktop: model slides right of the wide left panel
   camera.updateMatrixWorld(); placeAskInput();
 
   // storeys: drop in on load, then spread apart in the overview like a layered diagram
