@@ -454,3 +454,10 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .step.card.glass{background:rgba(255,255,255,.42) !important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
   border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(20,39,94,.12)}
 .step.card.glass .slider input{background:transparent}
+
+/* summary + sources: two panels side by side with a small gap, not pushed to the edges */
+@media (min-width:821px){
+  .finale{justify-content:center;gap:24px}
+  .finale .fsum{width:min(660px,52%)}
+  .finale .fsrc{width:min(600px,46%)}
+}
