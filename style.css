@@ -438,3 +438,14 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
   .left,.left.wide,.left.low,.right,.right.low,.step.card.right,.tapstory.card{max-height:none;overflow:visible}
   .left,.left.wide{top:96px}
 }
+
+/* world chapter: the globe leads; the left cards are compact */
+.step.center{pointer-events:none}
+@media (min-width:821px){
+  .left.low.side{width:min(400px,30vw);padding:18px 20px}
+  .left.low.side h3{font-size:19px;line-height:1.25}
+  .left.low.side .plab b{font-size:14px}
+  .left.low.side .plab span{font-size:13px}
+  .left.low.side .rk b{font-size:14px}
+  .left.low.side .prow{margin:6px 0}
+}

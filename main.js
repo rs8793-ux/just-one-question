@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as viz from './viz.js?v=17';
+import * as viz from './viz.js?v=18';
 import { ic, fillIcons } from './icons.js?v=1';
 
 /* =========================================================
@@ -422,22 +422,89 @@ const tiles = [];
 
 /* ---------- the globe (world chapter) ---------- */
 const globe = new THREE.Group(); at(globe, 0, -92, 0, scene);
-const GR = 58, globeMat = new THREE.MeshStandardMaterial({ color:0xBFDDF5, roughness:0.9 });
+const GR = 58, globeMat = new THREE.MeshStandardMaterial({ color:0xBFDDF5, roughness:0.82, fog:false });
 globe.add(new THREE.Mesh(new THREE.SphereGeometry(GR, 96, 64), globeMat));
-const HUBS = [[-77.49,39.04,1.4],[-96.8,32.78,.9],[-112.07,33.45,.9],[-90.03,35.05,1.25],[-86.51,41.7,1.04],[-99.78,32.5,.82],[-6.26,53.35,.8],[8.68,50.11,.7],[4.9,52.37,.6],[103.82,1.35,.8],[139.69,35.68,.6],[116.4,39.9,.8],[114.88,40.77,.6],[106.63,26.65,.6],[72.88,19.08,.5],[-46.63,-23.55,.45],[28.05,-26.2,.35],[-121.18,45.6,.6]];
+// real places. Named AI sites (the biggest ones are in the left card); hubs = cities with many large data centers
+const SITES = [
+  [-90.03, 35.06, 'xAI Colossus', 'Memphis, Tennessee'],
+  [-86.51, 41.70, 'Amazon Project Rainier', 'New Carlisle, Indiana'],
+  [-99.75, 32.50, 'OpenAI Stargate', 'Abilene, Texas'],
+  [-84.39, 33.75, 'Microsoft Fairwater', 'Atlanta, Georgia'],
+  [-87.92, 42.70, 'Microsoft Fairwater', 'Mount Pleasant, Wisconsin (planned 2028)', true],
+  [-82.81, 40.08, 'Meta Prometheus', 'New Albany, Ohio'],
+  [-91.68, 32.43, 'Meta Hyperion', 'Richland Parish, Louisiana (being built)', true],
+  [-121.18, 45.60, 'Google data center', 'The Dalles, Oregon (the town in this story)'],
+  [-95.86, 41.26, 'Google data center', 'Council Bluffs, Iowa'],
+];
+const HUBS = [[-77.49, 39.04, 'Northern Virginia'], [-96.8, 32.78, 'Dallas'], [-112.07, 33.45, 'Phoenix'], [-121.92, 37.37, 'Silicon Valley'],
+  [-6.26, 53.35, 'Dublin'], [-0.13, 51.51, 'London'], [8.68, 50.11, 'Frankfurt'], [4.9, 52.37, 'Amsterdam'], [103.82, 1.35, 'Singapore'],
+  [139.69, 35.68, 'Tokyo'], [116.4, 39.9, 'Beijing'], [72.88, 19.08, 'Mumbai'], [-46.63, -23.55, 'São Paulo'], [151.21, -33.87, 'Sydney'], [28.05, -26.2, 'Johannesburg']];
 const ll2v = (lon, lat, r = GR) => { const phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th)); };
-const hubSprites = HUBS.map(([lo, la, s]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, depthWrite:false })); sp.position.copy(ll2v(lo, la, GR + 0.6)); sp.userData.s = s; globe.add(sp); return sp; });
-[[-122,37],[-74,40.7],[-0.1,51.5],[2.3,48.9],[139,35.7],[121,31],[77,28.6],[151,-33.8],[-58,-34.6],[31,30],[37,55.7],[100.5,13.7],[-99,19.4],[3.4,6.5],[126.9,37.5],[-43,-22.9]].forEach((q, i) => {
-  const a = ll2v(...q, GR + 0.3), b = ll2v(HUBS[i % 6][0], HUBS[i % 6][1], GR + 0.3), m = a.clone().add(b).multiplyScalar(0.5); m.setLength(GR + a.distanceTo(b) * 0.35);
-  globe.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, m, b), 40, 0.14, 6), new THREE.MeshBasicMaterial({ color:0xE4432E, transparent:true, opacity:0.55 })));
-});
+const dotMat = new THREE.MeshBasicMaterial({ color:0xF0642F, toneMapped:false, fog:false }), hubMat = new THREE.MeshBasicMaterial({ color:0xF59A72, toneMapped:false, fog:false }), hitMat = new THREE.MeshBasicMaterial({ visible:false });
+const hubSprites = [];
+function pin(lon, lat, r, m, ring, title, text, glow) {
+  const n = ll2v(lon, lat, 1), g = new THREE.Group(); g.position.copy(n.clone().multiplyScalar(GR + 0.15)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); globe.add(g);
+  g.add(new THREE.Mesh(ring ? new THREE.RingGeometry(r * 0.55, r, 32) : new THREE.CircleGeometry(r, 32), m));
+  tip(g.add(new THREE.Mesh(new THREE.SphereGeometry(r + 1.4, 8, 6), hitMat)) && g.children[1], title, text);
+  if (glow) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, transparent:true, depthWrite:false, opacity:0.55 })); sp.position.copy(n.clone().multiplyScalar(GR + 0.9)); sp.userData.s = glow; globe.add(sp); hubSprites.push(sp); }
+}
+SITES.forEach(([lo, la, name, place, planned]) => pin(lo, la, 0.95, dotMat, planned, name, place, planned ? 0 : 0.6));
+HUBS.forEach(([lo, la, city]) => pin(lo, la, 0.62, hubMat, false, city, 'A data center hub: many large data centers in this area.', 0));
+
+// paper-cut ocean: lighter layers near the coast, deeper blue far out, each layer casting a soft shadow on the one below
+const OCEAN = ['#D6E7FA', '#BBD5F4', '#9DC1EC', '#80ACE3', '#6898D9', '#5586CE', '#4676C2', '#3B68B4'];
 (async () => { try {
   const [topo, d3] = await Promise.all([fetch('./land-110m.json').then(r => r.json()), import('https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/+esm')]);
   const { feature } = await import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm');
   const land = feature(topo, topo.objects.land);
-  globeMat.map = canvasTex(2048, 1024, (g, w, h) => { g.fillStyle = '#BFDDF5'; g.fillRect(0, 0, w, h); const path = d3.geoPath(d3.geoEquirectangular().fitSize([w, h], { type:'Sphere' }), g); g.beginPath(); path(land); g.fillStyle = '#F3EDE3'; g.fill(); g.strokeStyle = '#D8CDBC'; g.lineWidth = 2; g.stroke(); });
-  globeMat.color.set(0xffffff); globeMat.needsUpdate = true;
-} catch (e) {} })();
+  const W = 2048, H = 1024, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), path = d3.geoPath(d3.geoEquirectangular().fitSize([W, H], { type:'Sphere' }), g);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.beginPath(); path(land); g.fillStyle = '#fff'; g.fill();
+  const mask = g.getImageData(0, 0, W, H).data, D = new Float32Array(W * H), BIG = 1e9;
+  for (let i = 0; i < W * H; i++) D[i] = mask[i * 4] > 127 ? 0 : BIG;
+  // two-pass distance to the nearest coast (in pixels; east-west steps shrink toward the poles)
+  const cx = new Float32Array(H); for (let y = 0; y < H; y++) cx[y] = Math.max(0.15, Math.cos((y / H - 0.5) * Math.PI));
+  for (let rep = 0; rep < 2; rep++) {
+  for (let y = 0; y < H; y++) { const a = cx[y], dg = Math.hypot(a, 1); for (let x = 0; x < W; x++) { const i = y * W + x; let v = D[i];
+    if (x > 0) v = Math.min(v, D[i - 1] + a); else v = Math.min(v, D[i + W - 1] + a);
+    if (y > 0) { v = Math.min(v, D[i - W] + 1); if (x > 0) v = Math.min(v, D[i - W - 1] + dg); if (x < W - 1) v = Math.min(v, D[i - W + 1] + dg); }
+    D[i] = v; } }
+  for (let y = H - 1; y >= 0; y--) { const a = cx[y], dg = Math.hypot(a, 1); for (let x = W - 1; x >= 0; x--) { const i = y * W + x; let v = D[i];
+    if (x < W - 1) v = Math.min(v, D[i + 1] + a); else v = Math.min(v, D[i - W + 1] + a);
+    if (y < H - 1) { v = Math.min(v, D[i + W] + 1); if (x < W - 1) v = Math.min(v, D[i + W + 1] + dg); if (x > 0) v = Math.min(v, D[i + W - 1] + dg); }
+    D[i] = v; } }
+  }
+  // soften the distance field so far-out layers curve like paper instead of turning into octagons (wraps around the date line)
+  const tmp = new Float32Array(W * H), R = 14;
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < H; y++) { let s = 0; const row = y * W; for (let k = -R; k <= R; k++) s += Math.min(D[row + ((k + W) % W)], 400);
+      for (let x = 0; x < W; x++) { tmp[row + x] = s / (2 * R + 1); s += Math.min(D[row + (x + R + 1) % W], 400) - Math.min(D[row + (x - R + W) % W], 400); } }
+    for (let x = 0; x < W; x++) { let s = 0; for (let k = -R; k <= R; k++) s += tmp[Math.min(H - 1, Math.max(0, k)) * W + x];
+      for (let y = 0; y < H; y++) { const i = y * W + x; D[i] = mask[i * 4] > 127 ? 0 : Math.max(0.5, s / (2 * R + 1)); s += tmp[Math.min(H - 1, y + R + 1) * W + x] - tmp[Math.max(0, y - R) * W + x]; } } }
+  const pal = OCEAN.map(h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16))), STEP = 22;
+  const img = g.createImageData(W, H), px = img.data, bump = g.createImageData(W, H), bp = bump.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, o = i * 4;
+    const wob = Math.sin(x * 0.009 + Math.sin(y * 0.013) * 2.2) * 7 + Math.sin(y * 0.019 + x * 0.004) * 5 + Math.sin((x + y) * 0.031) * 2;
+    const grain = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1) * 5;
+    if (D[i] === 0) { px[o] = 246 + grain * 0.4; px[o + 1] = 240 + grain * 0.4; px[o + 2] = 228 + grain * 0.4; bp[o] = bp[o + 1] = bp[o + 2] = 255; }
+    else { const dd = Math.max(0.01, D[i] + wob + 3), k = Math.min(pal.length - 1, Math.floor(dd / STEP)), f = k === pal.length - 1 ? 1 : (dd % STEP) / STEP;
+      const sh = 1 - 0.22 * Math.exp(-f * 6);                          // shadow just under the layer above
+      for (let c = 0; c < 3; c++) px[o + c] = pal[k][c] * sh + grain * 0.3;
+      bp[o] = bp[o + 1] = bp[o + 2] = 215 - k * 22; }
+    px[o + 3] = bp[o + 3] = 255; }
+  g.putImageData(img, 0, 0); g.beginPath(); path(land); g.strokeStyle = 'rgba(150,130,105,.35)'; g.lineWidth = 1.5; g.stroke();
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const bc = document.createElement('canvas'); bc.width = W; bc.height = H; bc.getContext('2d').putImageData(bump, 0, 0);
+  globeMat.map = tex; globeMat.bumpMap = new THREE.CanvasTexture(bc); globeMat.bumpScale = 2.2;
+  globeMat.color.set(0xE2E2E2); globeMat.needsUpdate = true;
+} catch (e) { console.warn(e); } })();
+
+// drag the globe to turn it (mouse or pen); it drifts slowly on its own and keeps a little spin after you let go
+const spin = { x:0, y:0, vx:0, vy:0, drag:false, lx:0, ly:0 };
+canvas.addEventListener('pointerdown', e => { if (!globe.visible || e.pointerType === 'touch') return; spin.drag = true; spin.lx = e.clientX; spin.ly = e.clientY; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointermove', e => { if (!spin.drag) return; const dx = e.clientX - spin.lx, dy = e.clientY - spin.ly; spin.lx = e.clientX; spin.ly = e.clientY;
+  spin.vy = dx * 0.006; spin.vx = dy * 0.004; spin.y += spin.vy; spin.x = Math.max(-0.6, Math.min(0.6, spin.x + spin.vx)); });
+addEventListener('pointerup', () => { if (spin.drag) { spin.drag = false; canvas.style.cursor = ''; } });
 globe.visible = false;
 
 /* ---------- scene tags, like the reference board ---------- */
@@ -500,7 +567,7 @@ const KEYS = [
   { p:0.59, id:'water', pos:[34, 26, 66],    look:[16, 2, 6] },
   { p:0.69, id:'town',  pos:[70, 28, 68],    look:[56, 1, 4] },
   { p:0.745, id:'tap',  pos:[47, 9, 22],     look:[37.5, 2.2, 7] },
-  { p:0.83, id:'world', pos:[0, 20, 300],    look:[0, -80, 0] },
+  { p:0.83, id:'world', pos:[0, 14, 258],    look:[0, -72, 0], off:0 },
   { p:0.95, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
   { p:1.00, id:'answer',pos:[46, 13, 40],    look:[34, 2.6, 9] },
   { p:1.08, id:'epi',   pos:[2, 58, 196],   look:[-24, 16, 0] },
@@ -710,8 +777,10 @@ function tick() {
   // world chapter: the whole model shrinks onto the globe
   const wf = smooth(bump(p, 0.80, 0.875, 0.03));
   world.scale.setScalar(1 - wf * 0.95); world.position.set(0, -wf * 34, 0);
-  globe.visible = wf > 0.001; globe.scale.setScalar(Math.max(0.001, wf)); globe.rotation.y = -0.9 + T * 0.03;
-  hubSprites.forEach((s, i) => s.scale.setScalar((5 + s.userData.s * 6) * (1 + 0.15 * Math.sin(T * 2 + i))));
+  globe.visible = wf > 0.001; globe.scale.setScalar(Math.max(0.001, wf)); if (!spin.drag) { spin.y += spin.vy; spin.vy *= 0.94; spin.x += spin.vx; spin.vx *= 0.9; spin.x = Math.max(-0.6, Math.min(0.6, spin.x)); }
+  globe.rotation.set(0.42 + spin.x, -0.12 + spin.y + T * 0.012, 0);   // North America faces you first
+  hubSprites.forEach((s, i) => s.scale.setScalar((3 + s.userData.s * 5) * (1 + 0.2 * Math.sin(T * 2 + i))));
+  if (globe.visible && !spin.drag && mouseIn && canvas.style.cursor === '') canvas.style.cursor = 'grab';
 
   // icon pile scatters as you dive in
   const spread = smooth(Math.min(1, Math.max(0, (p - 0.02) / 0.1)));

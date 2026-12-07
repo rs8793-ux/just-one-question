@@ -85,8 +85,8 @@ export function town() {
 export function rank() {
   const rows = [['xAI Colossus 2', 'Memphis, TN', 1246], ['Amazon Rainier', 'New Carlisle, IN', 1037], ['OpenAI Stargate', 'Abilene, TX', 824], ['Microsoft Fairwater', 'Atlanta, GA', 636], ['Microsoft Fairwater', 'Wisconsin, planned 2028', 2263]];
   return rows.map(([n, w, mw]) => { const homes = mw * 812;
-    return `<div class="prow"><div class="plab"><b>${n}</b><span>${w}</span></div><div class="rk">${grid(Math.round(homes / 50000), ICON.house(w.includes('planned') ? '#9AA9C8' : '#14275E'), 'tiny')}<b>${homes >= 1e6 ? (homes / 1e6).toFixed(1) + 'M' : fmt(homes / 1000) + 'k'} homes</b></div></div>`; }).join('') +
-    `<div class="legend">${ICON.house()} = 50,000 US homes</div>`;
+    return `<div class="prow"><div class="plab"><b>${n}</b><span>${w}</span></div><div class="rk">${grid(Math.round(homes / 100000), ICON.house(w.includes('planned') ? '#9AA9C8' : '#14275E'), 'tiny')}<b>${homes >= 1e6 ? (homes / 1e6).toFixed(1) + 'M' : fmt(homes / 1000) + 'k'} homes</b></div></div>`; }).join('') +
+    `<div class="legend">${ICON.house()} = 100,000 US homes</div>`;
 }
 
 /* ---------- bottle rain for the world chapter ---------- */
