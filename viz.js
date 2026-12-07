@@ -112,23 +112,24 @@ function donut(pct, year, lab) {
 function band(x0, y0, x1, y1, h) { const m = (x0 + x1) / 2;
   return `M${x0} ${y0}C${m} ${y0},${m} ${y1},${x1} ${y1}L${x1} ${y1 + h}C${m} ${y1 + h},${m} ${y0 + h},${x0} ${y0 + h}Z`; }
 export function flow() {
+  // labels sit inside the two big bands, so the chart stays compact and the text can be large
   return `<div class="mini">Where the cooling water goes</div>
-  <svg class="sankey" viewBox="0 0 560 214" role="img" aria-label="Over 95% of cooling water is drinking-quality water. About 80% evaporates and is gone; about 20% goes to the sewer.">
+  <svg class="sankey" viewBox="0 0 520 236" role="img" aria-label="Over 95% of cooling water is drinking-quality water. About 80% evaporates and is gone; about 20% goes to the sewer.">
     <defs><linearGradient id="skEv" x1="0" x2="1"><stop offset="0" stop-color="#4C82D4"/><stop offset="1" stop-color="#C9DDF2"/></linearGradient></defs>
     <g class="sk-flows">
-      <path d="${band(158, 34, 290, 34, 142.5)}" fill="#4C82D4" opacity=".55"/>
-      <path d="${band(158, 182.5, 290, 176.5, 7.5)}" fill="#2FA36B" opacity=".7"/>
-      <path d="${band(300, 34, 432, 22, 120)}" fill="url(#skEv)" opacity=".85"/>
-      <path d="${band(300, 154, 432, 166, 30)}" fill="#9AA9C8" opacity=".7"/>
+      <path d="${band(10, 40, 250, 40, 142.5)}" fill="#4C82D4" opacity=".5"/>
+      <path d="${band(10, 188.5, 250, 182.5, 7.5)}" fill="#2FA36B" opacity=".8"/>
+      <path d="${band(262, 40, 510, 30, 120)}" fill="url(#skEv)" opacity=".8"/>
+      <path d="${band(262, 160, 510, 168, 30)}" fill="#9AA9C8" opacity=".75"/>
     </g>
-    <rect x="150" y="34" width="8" height="142.5" rx="2" fill="#4C82D4"/><rect x="150" y="182.5" width="8" height="7.5" rx="2" fill="#2FA36B"/>
-    <rect x="290" y="34" width="10" height="150" rx="2" fill="#14275E"/>
-    <rect x="432" y="22" width="8" height="120" rx="2" fill="#4C82D4"/><rect x="432" y="166" width="8" height="30" rx="2" fill="#9AA9C8"/>
-    <text x="295" y="24" class="sk-mid">Cooling tower</text>
-    <text x="142" y="100" class="sk-l"><tspan class="sk-b">Drinking-quality</tspan><tspan x="142" dy="16">water, over 95%</tspan></text>
-    <text x="142" y="190" class="sk-l">Recycled, under 5%</text>
-    <text x="448" y="76" class="sk-r"><tspan class="sk-b">Evaporates,</tspan><tspan x="448" dy="16">gone: about 80%</tspan></text>
-    <text x="448" y="178" class="sk-r">To the sewer:</text><text x="448" y="194" class="sk-r">about 20%</text>
+    <rect x="0" y="40" width="10" height="142.5" rx="2" fill="#4C82D4"/><rect x="0" y="188.5" width="10" height="7.5" rx="2" fill="#2FA36B"/>
+    <rect x="250" y="40" width="12" height="150" rx="2" fill="#14275E"/>
+    <rect x="510" y="30" width="10" height="120" rx="2" fill="#4C82D4"/><rect x="510" y="168" width="10" height="30" rx="2" fill="#9AA9C8"/>
+    <text x="256" y="26" class="sk-mid">Cooling tower</text>
+    <text x="22" y="102" class="sk-b">Drinking water</text><text x="22" y="128">over 95%</text>
+    <text x="500" y="82" class="sk-b sk-end">Evaporates</text><text x="500" y="108" class="sk-end">about 80%</text>
+    <text x="0" y="226" class="sk-sm">Recycled: under 5%</text>
+    <text x="520" y="226" class="sk-sm sk-end">Sewer: about 20%</text>
   </svg>`;
 }
 

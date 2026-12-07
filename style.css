@@ -1,5 +1,5 @@
 :root{
-  --navy:#14275E; --blue:#4C82D4; --red:#E4432E; --muted:#4B5B84; --card:#fff;
+  --navy:#14275E; --blue:#4C82D4; --red:#E4432E; --muted:#3A6CB8; --card:#fff;
   --sky-top:#CFE5F6; --sky-bot:#E8F2FB;
 }
 *{box-sizing:border-box}
@@ -255,7 +255,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .finale .fsrc{width:min(460px,40%)}
 .finale .sum{font-size:18px !important;line-height:1.6 !important;color:var(--navy) !important;margin:0 0 22px !important;text-wrap:pretty}
 .finale .fpanel h3{font-size:15px;margin:0 0 8px}
-.cites{margin:0;padding-left:22px;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:#4B5B84}
+.cites{margin:0;padding-left:22px;display:grid;gap:4px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .cites i{font-style:italic}
 
 /* last page colours: orange titles, blue text */
@@ -277,7 +277,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .epiSplit .sw.site{background:#4FA3E3}.epiSplit .sw.plant{background:#9AA9C8}
 .epiPicto{justify-content:center;margin:0 auto}
 .epiPicto.picto.big i{width:13px;height:28px}
-.epiNote{font-size:12px !important;color:#4B5B84 !important;margin:10px auto 0 !important;max-width:560px}
+.epiNote{font-size:12px !important;color:var(--muted) !important;margin:10px auto 0 !important;max-width:560px}
 .rainWide{left:4%;right:4%;top:0;height:100vh;z-index:1}
 .rainWide i{width:16px;height:34px}
 @media (max-width:760px){.epilogue{left:16px;top:70px}}
@@ -296,7 +296,7 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .dn-bg{fill:none;stroke:#D7E3F3;stroke-width:16}
 .dn-fg{fill:none;stroke:#E4432E;stroke-width:16;transform:rotate(-90deg);transform-origin:60px 60px}
 .dn-num{text-anchor:middle;font-family:inherit;font-weight:800;font-size:24px;fill:#14275E}
-.dn-yr{text-anchor:middle;font-family:inherit;font-weight:600;font-size:12px;fill:#4B5B84}
+.dn-yr{text-anchor:middle;font-family:inherit;font-weight:600;font-size:12px;fill:var(--muted)}
 .step.play .dn-fg{animation:dnIn 1s cubic-bezier(.3,.7,.2,1) .2s both}
 @keyframes dnIn{from{stroke-dasharray:0 100}}
 .legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -304,8 +304,8 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .linechart{width:100%;height:auto;display:block}
 .linechart text{font-family:inherit}
 .ln-grid{stroke:#DCE5F2;stroke-width:1}
-.ln-ax{font-size:11px;fill:#4B5B84;text-anchor:end}
-.ln-yr{font-size:12px;fill:#4B5B84;text-anchor:middle;font-weight:600}
+.ln-ax{font-size:11px;fill:var(--muted);text-anchor:end}
+.ln-yr{font-size:12px;fill:var(--muted);text-anchor:middle;font-weight:600}
 .ln-area{fill:#4C82D4;opacity:.12}
 .ln{fill:none;stroke:#4C82D4;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .ln-pt{fill:#fff;stroke:#4C82D4;stroke-width:3}.ln-pt.last{fill:#E4432E;stroke:#E4432E}
@@ -354,3 +354,43 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .cites .uses b{color:#14275E}
 .cites .uses em{font-style:normal;font-weight:700}
 .convnote{font-size:12px !important;color:#23356a !important;margin:12px 0 0 !important;padding-top:10px;border-top:1px solid rgba(20,39,94,.12)}
+
+/* readability pass: no more small grey text. Secondary text is blue and at least 13px; only "Estimated" stays small */
+.brand span{font-size:13px}
+.rail i::after{font-size:12.5px}
+.tag{font-size:13px}
+.hero .hint,#kindHint{font-size:14.5px}
+.card .q,.tapstory .q{font-size:13px}
+.truth b{font-size:13px}
+.ticks{font-size:13px}
+.cases div,.cases b{font-size:13.5px}
+.toggle button{font-size:13.5px}
+.counter span{font-size:13.5px}
+.legend{font-size:13px}
+.bigLab{font-size:15px}
+.mini{font-size:13.5px}
+.note{font-size:14.5px !important}
+.facts{font-size:14.5px}
+.hb,.hb b,.plab b,.rk b{font-size:13.5px}
+.plab span{font-size:13px}
+.bigBottle{font-size:12.5px}
+.pill{font-size:13px}
+.timeline div{font-size:14.5px}
+.why div{font-size:13px}
+.cites{font-size:13.5px}
+.cites .uses li{font-size:13px;color:#2B5BA8}
+.convnote{font-size:13px !important;color:#2B5BA8 !important}
+.epiSplit{font-size:14px}
+.epiLine{font-size:17px !important}
+.epiNote{font-size:12px !important;color:var(--muted) !important}
+.sankey text{font-size:16px;fill:#23356a}
+.dn-yr{font-size:14px}
+.ln-ax{font-size:13px}
+.ln-yr{font-size:13.5px}
+.ln-val{font-size:14px}
+
+.sankey text{font-size:22px;fill:#14275E}
+.sankey .sk-b{font-weight:800}
+.sankey .sk-end{text-anchor:end}
+.sankey .sk-mid{font-size:22px;font-weight:800}
+.sankey .sk-sm{font-size:20px;fill:#2B5BA8;font-weight:600}
