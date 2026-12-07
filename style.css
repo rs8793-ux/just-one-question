@@ -432,3 +432,9 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
   .epiLine{font-size:18px !important}
   .epiSplit{font-size:15.5px}
 }
+
+/* computer screens: the whole panel shows at once (no inner scroll bar) */
+@media (min-width:821px){
+  .left,.left.wide,.left.low,.right,.right.low,.step.card.right,.tapstory.card{max-height:none;overflow:visible}
+  .left,.left.wide{top:96px}
+}

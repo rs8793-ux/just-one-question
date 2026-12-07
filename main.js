@@ -666,6 +666,16 @@ function phoneRanges() {
     g.items.sort((x, y) => steps.indexOf(x) - steps.indexOf(y)).forEach((s, i) => { s.dataset.a = (g.start + i * w).toFixed(4); s.dataset.b = (g.start + (i + 1) * w - 0.001).toFixed(4); }); });
 }
 phoneRanges();
+function fitPanels() {
+  $$('.step.left, .step.right, .step.epilogue').forEach(s => {
+    s.style.zoom = '';
+    if (PHONE()) return;
+    const low = s.matches('.low'), room = low ? innerHeight - 80 - 40 : innerHeight - s.getBoundingClientRect().top - 16, need = s.scrollHeight;
+    if (need > room && room > 0) s.style.zoom = Math.max(0.7, room / need).toFixed(3);
+  });
+}
+addEventListener('load', fitPanels); document.fonts.ready.then(fitPanels); setTimeout(fitPanels, 1500);
+addEventListener('resize', () => { fitPanels(); });
 addEventListener('resize', () => { fitFov(); phoneRanges(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); });
 const col = new THREE.Color();
 
