@@ -380,6 +380,7 @@ const bTex = new THREE.CanvasTexture(bCanvas); bTex.colorSpace = THREE.SRGBColor
 function drawBubble(text, sub) {
   const g = bCanvas.getContext('2d'); g.clearRect(0, 0, 1700, 280);
   if (typing()) { bTex.needsUpdate = true; return; }   // the real <input> sits on top while typing
+  if (!text) { g.font = '500 84px "Plus Jakarta Sans", sans-serif'; g.fillStyle = '#9AA9C8'; g.textBaseline = 'middle'; g.fillText('Type your question here…', 70, 140, 1330); bTex.needsUpdate = true; return; }
   let fs = 84; g.font = `500 ${fs}px "Plus Jakarta Sans", sans-serif`; while (fs > 46 && g.measureText(text).width > 1330) { fs -= 4; g.font = `500 ${fs}px "Plus Jakarta Sans", sans-serif`; }
   g.fillStyle = '#14275E'; g.textBaseline = 'middle'; g.fillText(text, 70, sub ? 100 : 140, 1330);
   if (sub) { g.fillStyle = '#E4432E'; g.font = '800 70px "Plus Jakarta Sans", sans-serif'; g.fillText(sub, 70, 205); }
@@ -528,7 +529,8 @@ function ask_() { if (state.asked) return; useTyped(); state.asked = true; askIn
 function typing() { return !state.asked && progress < 0.06; }
 const askForm = document.getElementById('askForm'), askIn = document.getElementById('askIn');
 function useTyped() {
-  const t = askIn.value.trim(); if (!t) { askIn.value = Q[state.q].prompt; return; }
+  const t = askIn.value.trim(); state.blank = !t;
+  if (!t) { Object.keys(Q).forEach(key => Object.assign(Q[key], ORIG[key])); state.custom = true; Object.assign(Q.text, CUSTOM.text, { prompt:'' }); setQuestion('text'); return; }   // nothing typed: keep the box empty, no made-up question
   const k = kindOf(t), preset = Object.keys(ORIG).find(key => ORIG[key].prompt.replace(/\.$/, '') === t.replace(/\.$/, ''));
   Object.keys(Q).forEach(key => Object.assign(Q[key], ORIG[key]));
   if (preset) { state.custom = false; setQuestion(preset); return; }
@@ -538,7 +540,7 @@ const KIND_TXT = { text:ic('text') + ' We will count this as one text answer.', 
 askIn.addEventListener('input', () => { const t = askIn.value.trim(); $('#kindHint').innerHTML = t ? KIND_TXT[kindOf(t)] + ' Press Enter to send.' : 'Type any question, then press Enter.';
   $$('.chip').forEach(c => c.classList.toggle('on', ORIG[c.dataset.q].prompt === t)); });
 askIn.addEventListener('focus', () => askForm.classList.add('focus')); askIn.addEventListener('blur', () => askForm.classList.remove('focus'));
-askForm.addEventListener('submit', e => { e.preventDefault(); ask_(); setTimeout(() => scrollToP(0.13), reduceMotion ? 0 : 1100); });
+askForm.addEventListener('submit', e => { e.preventDefault(); if (!askIn.value.trim()) { askIn.focus(); return; } ask_(); setTimeout(() => scrollToP(0.13), reduceMotion ? 0 : 1100); });
 const _c = [new THREE.Vector3(), new THREE.Vector3()];
 function placeAskInput() {
   if (!typing()) { askForm.classList.remove('on'); return; }
@@ -654,6 +656,7 @@ function tick() {
   progress += (target - progress) * (reduceMotion ? 1 : Math.min(1, dt * 4));
   const p = progress / STORY, q = Q[state.q];
   if (p > 0.06 && !state.asked) ask_();
+  if (p < 0.05 && state.asked && state.blank) { state.asked = false; bubble.userData.last = undefined; }   // back at the top with nothing typed: the box is typeable again
 
   const c = camAt(p);
   camera.position.copy(c.pos); if (!reduceMotion) { camera.position.x += Math.sin(T * 0.25) * 0.35; camera.position.y += Math.sin(T * 0.31) * 0.2; }
