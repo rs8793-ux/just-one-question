@@ -5,7 +5,12 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;
-  background:linear-gradient(170deg,#3D6FD6,#8A7BE0 50%,#F2A58E) fixed;min-height:100vh}
+  background:
+    radial-gradient(60% 55% at 12% 6%, rgba(250,243,214,.95), rgba(250,243,214,0) 70%),
+    radial-gradient(55% 50% at 92% 10%, rgba(226,224,250,.9), rgba(226,224,250,0) 70%),
+    radial-gradient(70% 45% at 70% 42%, rgba(176,212,248,.55), rgba(176,212,248,0) 70%),
+    linear-gradient(180deg, #D9E8F8 0%, #B9D1F3 55%, #C6CCEE 100%) fixed;
+  background-attachment:fixed;min-height:100vh}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 #scroller{height:1250vh}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -312,14 +317,10 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 @keyframes lnPt{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.step.play .sk-flows,.step.play .dn-fg,.step.play .ln,.step.play .ln-pt{animation:none}}
 
-/* gradient sky (blue → purple → peach): light text on the page chrome */
-nav.top{color:#fff}
-.brand span{color:rgba(255,255,255,.82)}
-nav a.on{border-color:#fff}
-.rail i{border-color:rgba(255,255,255,.9)}
-.rail i.done{background:#fff}
-.rail i::after{color:#fff}
-.rail i.now::after{color:#fff;background:var(--red);padding:1px 6px;border-radius:6px;top:-7px}
-.scrollCue{color:#fff}
-.scrollCue:focus-visible{outline-color:#fff}
-#kindHint{color:#fff !important;text-shadow:0 1px 6px rgba(20,39,94,.35)}
+/* soft sky (cream → pale blue → lavender) */
+::selection{background:rgba(76,130,212,.28);color:var(--navy)}
+#kindHint{color:var(--muted)}
+/* keep the header readable when the model passes behind it */
+nav.top::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(225,236,250,.92) 0%,rgba(225,236,250,.7) 55%,rgba(225,236,250,0) 100%)}
+html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}

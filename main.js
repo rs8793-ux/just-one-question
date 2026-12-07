@@ -48,7 +48,7 @@ const labelRenderer = new CSS2DRenderer({ element:document.getElementById('label
 labelRenderer.setSize(innerWidth, innerHeight);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xDDEBF7, 320, 760);
+scene.fog = new THREE.Fog(0xC9D8F2, 320, 760);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 1500);
@@ -752,7 +752,8 @@ function tick() {
   distTag.element.style.opacity = c.id === 'tap' || c.id === 'town' ? 1 : 0;
   faucetTag.element.style.opacity = c.id === 'tap' && nw > 0.9 ? 1 : 0;
   // tags
-  tagObjs.forEach(({ d, show }) => { d.style.opacity = show.includes(c.id) && (c.id === 'epi' || Math.abs(c.t - Math.round(c.t)) < 0.2) ? 1 : 0; });
+  const onFinale = p > 0.905 && p < 1.02;   // summary + sources cover the model: no scene tags peeking between the panels
+  tagObjs.forEach(({ d, show }) => { d.style.opacity = !onFinale && show.includes(c.id) && (c.id === 'epi' || Math.abs(c.t - Math.round(c.t)) < 0.2) ? 1 : 0; });
 
   // live counter (world chapter)
   if (frame % 6 === 0) { const n = (performance.now() - state.t0) / 1000 * 2.5e9 / 86400; $('#cQ').textContent = fmt(n); $('#cE').textContent = fmt(n * Q.text.wh / 1000) + ' kWh'; $('#cW').textContent = fmt(n * Q.text.ml / 500); }
