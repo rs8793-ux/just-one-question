@@ -648,7 +648,11 @@ function updateTip() {
 const clock = new THREE.Clock(); let frame = 0;
 function readScroll() { const max = document.documentElement.scrollHeight - innerHeight; target = max > 0 ? scrollY / max : 0; }
 addEventListener('scroll', readScroll, { passive:true });
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); });
+// on tall, narrow screens (phones) widen the view so the scene keeps the same left-to-right width as on a laptop
+function fitFov() { const a = innerWidth / innerHeight, k = Math.tan(16 * Math.PI / 180) * 0.95;
+  camera.aspect = a; camera.fov = a < 0.95 ? 2 * Math.atan(k / a) * 180 / Math.PI : 32; camera.updateProjectionMatrix(); }
+fitFov();
+addEventListener('resize', () => { fitFov(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); });
 const col = new THREE.Color();
 
 function tick() {
