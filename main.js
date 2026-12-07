@@ -493,7 +493,7 @@ const heat = Array.from({ length:70 }, () => { const s = new THREE.Sprite(new TH
    ========================================================= */
 const KEYS = [
   { p:0.00, id:'hero',  pos:[0, 62.6, 41],   look:[0, 61.3, 4] },
-  { p:0.13, id:'ov',    pos:[14, 62, 222],   look:[-16, 17, 0] },
+  { p:0.13, id:'ov',    pos:[10, 59, 182],   look:[-12, 23, 0], off:0.08 },
   { p:0.25, id:'power', pos:[-10, 30, 78],   look:[-26, 8, -2] },
   { p:0.36, id:'heat',  pos:[12, 27, 50],    look:[4, 19.4, -3] },
   { p:0.47, id:'cool',  pos:[16, 44, 48],    look:[2, 31, -2] },
@@ -513,7 +513,8 @@ function camAt(p) {
   // arc upward between close-ups so the move reads as zoom out, then zoom in
   const pos = V(A.pos).lerp(V(B.pos), t), dist = V(A.pos).distanceTo(V(B.pos));
   if (![A.id, B.id].some(k => k === 'world')) pos.add(new THREE.Vector3(0, Math.sin(t * Math.PI) * dist * 0.18, Math.sin(t * Math.PI) * dist * 0.35));
-  return { pos, look:V(A.look).lerp(V(B.look), t), id:t < 0.5 ? A.id : B.id, t };
+  const off = (A.off ?? 0.15) + ((B.off ?? 0.15) - (A.off ?? 0.15)) * t;   // how far the model slides right of the left panel (share of screen width)
+  return { pos, look:V(A.look).lerp(V(B.look), t), id:t < 0.5 ? A.id : B.id, t, off };
 }
 const bump = (p, a, b, f = 0.04) => Math.min(1, Math.max(0, (p - a + f) / f), Math.max(0, (b + f - p) / f));
 let progress = 0, target = 0;
@@ -696,7 +697,7 @@ function tick() {
   // how much a text panel is on screen: 0 at the hero and the summary, 1 in the story and the ending
   const panelK = smooth(Math.max(Math.min(1, Math.max(0, (p - 0.03) / 0.05), Math.max(0, (0.92 - p) / 0.03)), Math.min(1, Math.max(0, (p - 1.03) / 0.03))));
   if (PHONE()) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.22 * panelK, innerWidth, innerHeight);   // phones: model above the bottom panel
-  else camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.15 * panelK, 0, innerWidth, innerHeight);          // desktop: model slides right of the wide left panel
+  else camera.setViewOffset(innerWidth, innerHeight, -innerWidth * c.off * panelK, 0, innerWidth, innerHeight);          // desktop: model slides right of the wide left panel
   camera.updateMatrixWorld(); placeAskInput();
 
   // storeys: drop in on load, then spread apart in the overview like a layered diagram
