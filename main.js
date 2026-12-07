@@ -190,7 +190,7 @@ const ROWS = [{ z:-6.6, face:-1 }, { z:-2.4, face:1 }, { z:3.4, face:1 }];
 const rackMat = mat('rack', 0x14275E, { r:0.45, m:0.2 });
 const racks = new THREE.Group(); L2.add(racks);
 for (const r of ROWS) for (const x of RACK_X) at(rbox(1.3, 4.2, 1.9, rackMat, 0.06), x, 2.1, r.z, racks);
-tip(racks, 'GPU racks', 'AI servers that run the model. A rack of 72 of the newest AI chips can draw over 100 kW, about the average draw of 80 US homes.');
+tip(racks, 'GPU racks', 'AI servers that run the model. A rack of 72 of the newest AI chips draws about 120 kW, about the same as 100 US homes on average.');
 const LED_PER = 9, leds = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.08, 0.04), new THREE.MeshBasicMaterial({ color:0xffffff, toneMapped:false }), ROWS.length * RACK_X.length * LED_PER);
 { let n = 0; const m4 = new THREE.Matrix4(); for (const r of ROWS) for (const x of RACK_X) for (let k = 0; k < LED_PER; k++) { m4.makeTranslation(x - 0.12, 0.5 + k * 0.42, r.z + r.face * 0.98); leds.setMatrixAt(n++, m4); } }
 L2.add(leds);
