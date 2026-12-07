@@ -340,3 +340,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
   .epiNum b{font-size:56px}
   .epiPicto{display:none}
 }
+
+/* where a comparison's numbers come from */
+.srcnote{font-size:12px !important;line-height:1.5 !important;color:var(--muted) !important;margin:8px 0 0 !important;padding-top:8px;border-top:1px solid rgba(20,39,94,.12)}
+.srcnote b{color:var(--navy)}
