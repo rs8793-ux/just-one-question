@@ -652,7 +652,21 @@ addEventListener('scroll', readScroll, { passive:true });
 function fitFov() { const a = innerWidth / innerHeight, k = Math.tan(16 * Math.PI / 180) * 0.95;
   camera.aspect = a; camera.fov = a < 0.95 ? 2 * Math.atan(k / a) * 180 / Math.PI : 32; camera.updateProjectionMatrix(); }
 fitFov();
-addEventListener('resize', () => { fitFov(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); });
+/* phones: one text panel at a time. Steps whose scroll ranges overlap (a story panel + its guess card) share the range in turns. */
+const PHONE = () => innerWidth <= 820;
+function phoneRanges() {
+  const steps = $$('.step').filter(s => !s.matches('.hero, .finale, .epilogue, .center'));
+  steps.forEach(s => { s.dataset.oa ??= s.dataset.a; s.dataset.ob ??= s.dataset.b; s.dataset.a = s.dataset.oa; s.dataset.b = s.dataset.ob; });
+  if (!PHONE()) return;
+  const groups = []; [...steps].sort((x, y) => x.dataset.oa - y.dataset.oa).forEach(s => {
+    const g = groups[groups.length - 1];
+    if (g && +s.dataset.oa < g.end - 0.002) { g.items.push(s); g.end = Math.max(g.end, +s.dataset.ob); } else groups.push({ items:[s], start:+s.dataset.oa, end:+s.dataset.ob });
+  });
+  groups.filter(g => g.items.length > 1).forEach(g => { const n = g.items.length, w = (g.end - g.start) / n;
+    g.items.sort((x, y) => steps.indexOf(x) - steps.indexOf(y)).forEach((s, i) => { s.dataset.a = (g.start + i * w).toFixed(4); s.dataset.b = (g.start + (i + 1) * w - 0.001).toFixed(4); }); });
+}
+phoneRanges();
+addEventListener('resize', () => { fitFov(); phoneRanges(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); });
 const col = new THREE.Color();
 
 function tick() {
@@ -667,7 +681,11 @@ function tick() {
   mouseLag.lerp(mouse, reduceMotion ? 0 : 0.04);
   const near = Math.min(1, camera.position.distanceTo(c.look) / 60);
   camera.position.x += mouseLag.x * 2.2 * near; camera.position.y += mouseLag.y * 1.2 * near;
-  camera.lookAt(c.look); camera.updateMatrixWorld(); placeAskInput();
+  camera.lookAt(c.look);
+  // phones: the text panel fills the lower half, so lift the model into the upper half during the story
+  if (PHONE()) { const k = Math.max(Math.min(1, Math.max(0, (p - 0.03) / 0.05), Math.max(0, (0.92 - p) / 0.03)), Math.min(1, Math.max(0, (p - 1.03) / 0.03))); camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.22 * smooth(k), innerWidth, innerHeight); }
+  else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+  camera.updateMatrixWorld(); placeAskInput();
 
   // storeys: drop in on load, then spread apart in the overview like a layered diagram
   const explode = smooth(bump(p, 0.085, 0.165, 0.035));
