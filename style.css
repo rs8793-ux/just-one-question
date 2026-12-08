@@ -466,3 +466,26 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .step.left,.step.right,.step.card,.step.epilogue,.finale .fpanel{
   background:rgba(255,255,255,.42) !important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
   border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(20,39,94,.12)}
+
+/* small blue text: two sizes larger everywhere ("Estimated" stays small) */
+.brand span{font-size:15px}
+.rail i::after{font-size:14.5px}
+.hero .hint,#kindHint{font-size:16.5px}
+.step .muted{font-size:16px}
+.bars{font-size:13.5px}
+.drop span{font-size:14px}
+.bigBottle{font-size:14.5px}
+.srcnote{font-size:14px !important}
+@media (min-width:821px){
+  .mini{font-size:17.5px}
+  .legend{font-size:17px}
+  .ticks{font-size:17px}
+  .bigLab{font-size:19px}
+  .plab span{font-size:17px}
+  .counter span{font-size:17.5px}
+  .cites{font-size:17px}
+  .cites .uses li{font-size:16.5px}
+  .convnote{font-size:16.5px !important}
+  .left.low.side .plab span{font-size:15px}
+  .left.low.side .legend{font-size:15px}
+}
