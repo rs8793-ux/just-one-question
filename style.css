@@ -505,12 +505,12 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .wbig b{font-size:46px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
 .wbig span{font-size:15px;line-height:1.3;color:var(--muted);padding-bottom:3px}
 .wstack{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#E6ECF4}
-.wstack i{display:flex;align-items:center;justify-content:center;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.wstack i{display:flex;align-items:center;justify-content:center;transform-origin:left;animation:growX .9s cubic-bezier(.2,.7,.2,1) both}
 .wstack i + i{animation-delay:.25s}
 .wstack .dc{background:#4C82D4}.wstack .pp{background:#14275E}
 .wstack .dry{background:#E4432E}.wstack .ok{background:#4C82D4}
 .wstack.hundred b{color:#fff;font-size:15px;font-weight:800}
-@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:none}}
 .stackLab{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:15px;line-height:1.35;color:var(--navy)}
 .stackLab .r{text-align:right}
 .stackLab small{display:block;color:var(--muted);font-size:14px}
@@ -531,7 +531,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 .rrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
 .rrow .plab b{display:block}
 .rtrack{display:flex;align-items:center;gap:8px}
-.rtrack i{display:block;height:20px;border-radius:0 5px 5px 0;background:#14275E;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.rtrack i{display:block;height:20px;border-radius:0 5px 5px 0;background:#14275E;transform-origin:left;animation:growX .9s cubic-bezier(.2,.7,.2,1) both}
 .rtrack b{font-size:15px;font-weight:800;white-space:nowrap}
 .rrow.plan .rtrack i{background:transparent;border:2px dashed #14275E}
 .rsep{font-size:13px;font-weight:700;color:var(--muted);border-top:1px solid rgba(20,39,94,.15);padding-top:6px;margin-top:2px}
