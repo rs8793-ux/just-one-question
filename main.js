@@ -639,9 +639,8 @@ function renderWater() {
   replay($('#vBottle').closest('.step'));
 }
 $$('.toggle button').forEach(b => b.addEventListener('click', () => { state.water = b.dataset.w; renderWater(); }));
-const g2 = $('#g2'), g3 = $('#g3'), g4 = $('#g4');
+const g2 = $('#g2'), g4 = $('#g4');
 g2.addEventListener('input', () => $('#g2v').textContent = `You: ${fmt(+g2.value)}`);
-g3.addEventListener('input', () => $('#g3v').textContent = `You: ${g3.value}%`);
 $$('[data-lock]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.lock; state[k] = +$('#' + k).value; $('#' + k + 't').classList.add('on'); b.textContent = 'Locked in'; renderRecap(); }));
 function renderG4() {
   const n = +g4.value, q = Q[state.q]; state.g4 = n; $('#g4v').textContent = `You: ${n}`;
