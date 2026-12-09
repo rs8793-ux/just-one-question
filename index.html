@@ -81,7 +81,6 @@
 <section class="step left wide" data-a="0.55" data-b="0.63">
   <h2>One data center,<br>one day</h2><hr>
   <div id="vDay" class="viz"></div>
-  <div id="vSource" class="viz"></div>
 </section>
 <section class="step card right" data-a="0.55" data-b="0.64">
   <div class="q">Your guess 1 of 3</div>
@@ -164,7 +163,7 @@
       <li>Microsoft Research. (2025). Energy use of AI inference: Efficiency pathways and test-time scaling. arXiv:2509.20241. <a class="srclink" href="https://arxiv.org/abs/2509.20241" target="_blank" rel="noopener">arxiv.org ↗</a>
         <ul class="uses"><li><b>3.9 Wh</b> for a long "thinking" answer (<em>One question vs one Google search</em>).</li></ul></li>
       <li>Patterson, D., et al. (2021). Carbon emissions and large neural network training. arXiv:2104.10350. <a class="srclink" href="https://arxiv.org/abs/2104.10350" target="_blank" rel="noopener">arxiv.org ↗</a>
-        <ul class="uses"><li><b>1,287 MWh</b> to train GPT-3, shown as <b>≈ 120 homes</b> (<em>training homes chart</em>).</li><li><b>552 t CO₂</b> from that training (includes the data center's overhead), shown as <b>1,100 flights</b> London–New York.</li></ul></li>
+        <ul class="uses"><li><b>1,287 MWh</b> to train GPT-3, shown as <b>≈ 120 homes</b> (<em>training homes chart</em>).</li></ul></li>
       <li>Meta. (2024, July). <i>Llama 3.1 model card</i>. <a class="srclink" href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md" target="_blank" rel="noopener">github.com ↗</a>
         <ul class="uses"><li><b>30.84 million</b> GPU hours to train Llama 3.1 405B, which we turn into about <b>21.6 GWh</b>, <b>up to ≈ 2,000 homes</b> (<em>training homes chart</em>).</li></ul></li>
       <li>Ludvigsen, K. G. A. (2023). The carbon footprint of GPT-4. <i>Towards Data Science</i>. <a class="srclink" href="https://towardsdatascience.com/the-carbon-footprint-of-gpt-4-d6c676eb21ae" target="_blank" rel="noopener">towardsdatascience.com ↗</a>
@@ -173,10 +172,8 @@
         <ul class="uses"><li>About <b>120 kW</b> for one rack of 72 of the newest AI chips (hover the <em>GPU racks</em> in the model).</li></ul></li>
       <li>U.S. Energy Information Administration. Average U.S. household electricity use (10,791 kWh a year). <a class="srclink" href="https://www.eia.gov/tools/faqs/faq.php?id=97&amp;t=3" target="_blank" rel="noopener">eia.gov ↗</a>
         <ul class="uses"><li>Every "<b>homes</b>" number: the training chart, <em>The biggest AI data centers</em> (1 MW ≈ 812 homes), and the GPU rack (≈ 100 homes).</li></ul></li>
-      <li>ICCT. Average passenger CO₂ per km, used for the flight comparison. <a class="srclink" href="https://theicct.org/publication/co2-emissions-from-commercial-aviation-2013-2018-and-2019/" target="_blank" rel="noopener">theicct.org ↗</a>
-        <ul class="uses"><li>Turning GPT-3's training CO₂ into <b>1,100 flights</b>.</li></ul></li>
       <li>Li, P., Yang, J., Islam, M. A., &amp; Ren, S. (2025). Making AI less "thirsty." <i>Communications of the ACM</i>. arXiv:2304.03271. <a class="srclink" href="https://cacm.acm.org/sustainability-and-computing/making-ai-less-thirsty/" target="_blank" rel="noopener">cacm.acm.org ↗</a>
-        <ul class="uses"><li><b>5.4 million litres</b> (<b>10.9 million bottles</b>) of water to train GPT-3 (<em>training homes chart</em>).</li><li>Water used at power plants, <b>3.7 mL per Wh</b>: the "+ at the power plant" button and the <b>66 bottles</b> in <em>What did this website cost?</em></li><li><b>4.2–6.6 billion m³</b> of water a year for AI by 2027, <b>4–6 times Denmark</b> (Summary).</li></ul></li>
+        <ul class="uses"><li>Water used at power plants, <b>3.7 mL per Wh</b>: the power plant part of the bar in <em>Your question's water</em> and the <b>66 bottles</b> in <em>What did this website cost?</em></li><li><b>4.2–6.6 billion m³</b> of water a year for AI by 2027, <b>4–6 times Denmark</b> (Summary).</li></ul></li>
       <li>Environmental and Energy Study Institute (EESI). (2025). Data centers and water consumption. <a class="srclink" href="https://www.eesi.org/articles/view/data-centers-and-water-consumption" target="_blank" rel="noopener">eesi.org ↗</a>
         <ul class="uses"><li><b>About 80%</b> of cooling water evaporates, <b>about 20%</b> goes to the sewer (<em>Why water?</em> flow chart).</li></ul></li>
       <li>S&amp;P Global, citing Lawrence Berkeley National Laboratory. Share of data center water that is recycled. <a class="srclink" href="https://www.spglobal.com/sustainable1/en/insights/special-editorial/beneath-the-surface-water-stress-in-data-centers" target="_blank" rel="noopener">spglobal.com ↗</a>
@@ -185,8 +182,6 @@
         <ul class="uses"><li><b>1.01 billion gallons</b> used in 2024 by one data center, shown as <b>21,000,000 bottles a day</b> and <b>1,530 Olympic pools</b> a year (<em>One data center, one day</em>; guess 1 of 3).</li></ul></li>
       <li>U.S. EPA WaterSense. Indoor water use per person (82 gallons a day). <a class="srclink" href="https://www.epa.gov/watersense/how-we-use-water" target="_blank" rel="noopener">epa.gov ↗</a>
         <ul class="uses"><li>The same water as the home use of <b>33,800 people</b> (<em>One data center, one day</em>).</li></ul></li>
-      <li>Bloomberg. (2025, May). Analysis of new U.S. data centers in water-stressed areas (WRI Aqueduct, DC Byte). <a class="srclink" href="https://www.bloomberg.com/graphics/2025-ai-impacts-data-centers-water-data/" target="_blank" rel="noopener">bloomberg.com ↗</a>
-        <ul class="uses"><li><b>2 of 3</b> new U.S. data centers since 2022 are in places already short of water (<em>One data center, one day</em>).</li></ul></li>
       <li>Data Center Knowledge. Urban vs. rural: Why data centers are built where they are. <a class="srclink" href="https://www.datacenterknowledge.com/data-center-site-selection/urban-vs-rural-why-data-centers-are-built-where-they-are" target="_blank" rel="noopener">datacenterknowledge.com ↗</a>
         <ul class="uses"><li>The reasons data centers pick small towns (<em>Why build it next to a town?</em>), and <b>about 2 in 3</b> planned U.S. data centers in rural counties (Summary).</li></ul></li>
       <li>Lincoln Institute of Land Policy. (2025). Data drain: The land and water impacts of data centers. <i>Land Lines</i>. <a class="srclink" href="https://www.lincolninst.edu/publications/land-lines-magazine/articles/land-water-impacts-data-centers/" target="_blank" rel="noopener">lincolninst.edu ↗</a>
@@ -234,6 +229,6 @@
 </section>
 
 <div id="scroller"></div>
-<script type="module" src="main.js?v=57"></script>
+<script type="module" src="main.js?v=58"></script>
 </body>
 </html>

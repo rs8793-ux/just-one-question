@@ -44,9 +44,7 @@ export function training() {
     ['GPT-4 (2023, estimate)', 56000, 232, 48, '≈ 4,600–5,800 homes (faded = uncertain range)'],
   ];
   return rows.map(([n, , icons, faded, lab]) => `<div class="prow stack"><div class="plab"><b>${n}</b><span>${lab}</span></div>${grid(icons, ICON.house(), 'tiny', faded)}</div>`).join('') +
-    `<div class="legend">${ICON.house()} = 25 US homes, a whole year of electricity</div>
-     <div class="callouts"><div><b>10.9M</b><span>bottles of water used to train GPT-3 (about 5.4 million litres)</span></div>
-     <div><b>1,100</b><span>one-way London–New York flights: the CO₂ from training GPT-3</span></div></div>`;
+    `<div class="legend">${ICON.house()} = 25 US homes, a whole year of electricity</div>`;
 }
 
 /* ---------- Q2/Q3: water for your question, in bottles ---------- */
