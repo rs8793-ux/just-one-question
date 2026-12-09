@@ -45,32 +45,42 @@ export function training() {
   ];
   return rows.map(([n, , icons, faded, lab]) => `<div class="prow stack"><div class="plab"><b>${n}</b><span>${lab}</span></div>${grid(icons, ICON.house(), 'tiny', faded)}</div>`).join('') +
     `<div class="legend">${ICON.house()} = 25 US homes, a whole year of electricity</div>
-     <div class="facts"><div>${ic('water')} Training GPT-3 also used about <b>5.4 million litres</b> of water: <b>10.9 million bottles</b>.</div>
-     <div>${ic('flight')} Its CO₂ ≈ <b>1,100</b> one-way flights from London to New York.</div></div>`;
+     <div class="callouts"><div><b>10.9M</b><span>bottles of water used to train GPT-3 (about 5.4 million litres)</span></div>
+     <div><b>1,100</b><span>one-way London–New York flights: the CO₂ from training GPT-3</span></div></div>`;
 }
 
 /* ---------- Q2/Q3: water for your question, in bottles ---------- */
-export function bottle(q, mode) {
-  const ml = mode === 'site' ? q.ml : q.plantMl;
-  if (ml < 250) {
-    const per = 500 / ml, icons = Math.max(1, Math.round(per / 10));
-    return `<div class="bottleWrap"><div class="bigBottle">${ICON.bottle(1)}<span>1 bottle<br>500 mL</span></div>
-      <div><div class="bigNum">${fmt(per)}</div><div class="bigLab">of your ${q.short}s fill one bottle</div>${grid(Math.min(icons, 160), ICON.chat('#4C82D4'), 'tiny')}<div class="legend">${ICON.chat('#4C82D4')} = 10 questions</div></div></div>`;
-  }
-  const b = ml / 500, n = Math.ceil(b);
-  return `<div class="bottleWrap"><div><div class="bigNum">${b.toFixed(1)}</div><div class="bigLab">bottles of water for one ${q.short}</div>
-    ${grid(n, i => ICON.bottle(i === n - 1 ? (b - Math.floor(b)) || 1 : 1), 'big')}</div></div>`;
+export function bottle(q) {
+  const s = q.ml, t = q.plantMl, p = t - s, share = s / t * 100;
+  const ml = x => x >= 1000 ? (x / 1000).toFixed(1) + ' L' : x >= 10 ? fmt(x) + ' mL' : (+x.toFixed(2)) + ' mL';
+  const sub = t >= 250 ? `= ${(t / 500).toFixed(1)} bottles of 500 mL` : `1 bottle (500 mL) = about ${fmt(500 / t)} of these`;
+  return `<div class="mini">Water for one ${q.short}, at the data center and at the power plant</div>
+    <div class="wbig"><b>${ml(t)}</b><span>in total<br>${sub}</span></div>
+    <div class="wstack" role="img" aria-label="${ml(s)} at the data center and ${ml(p)} at the power plant">
+      <i class="dc" style="width:${share}%"></i><i class="pp" style="width:${100 - share}%"></i></div>
+    <div class="stackLab"><div><i class="sw dc"></i><b>${ml(s)}</b> at the data center<small>cools the chips</small></div>
+      <div class="r"><i class="sw pp"></i><b>${ml(p)}</b> at the power plant<small>makes the electricity</small></div></div>`;
 }
 
 /* ---------- Q3: one data center, one day ---------- */
 export function day() {
+  // 1.01 billion gallons a year ÷ 365 ≈ 10.5 million litres a day; one person ≈ 82 gallons ≈ 310 L a day (EPA)
+  const R = 104, r = R / Math.sqrt(33800);      // equal-area scale: the person's dot really is this small
   return `<div class="bigNum">21,000,000</div><div class="bigLab">bottles of water a day, for one data center</div>
-    ${grid(210, ICON.bottle(1), 'tiny bottles')}<div class="legend">${ICON.bottle(1)} = 100,000 bottles</div>
-    <div class="eq">= the home water use of <b>33,800 people</b></div>${grid(34, ICON.person('#4C82D4'), 'small')}<div class="legend">${ICON.person('#4C82D4')} = 1,000 people</div>`;
+    <div class="mini">Water used in one day, drawn to scale (circle area = water)</div>
+    <svg class="circles" viewBox="0 0 520 232" role="img" aria-label="One data center uses as much water in a day as 33,800 people.">
+      <circle cx="404" cy="116" r="${R}" class="cc-big"/>
+      <text x="404" y="98" class="cc-t">One data center</text><text x="404" y="124" class="cc-n">10.5 million L</text><text x="404" y="150" class="cc-t">= 33,800 people</text>
+      <circle cx="70" cy="116" r="${r.toFixed(2)}" class="cc-dot"/><circle cx="70" cy="116" r="14" class="cc-ring"/>
+      <path d="M84 116H290" class="cc-lead"/>
+      <text x="70" y="152" class="cc-t dark">One person</text><text x="70" y="174" class="cc-s">310 L</text>
+    </svg>`;
 }
 export function source() {
-  return `<div class="srcRow one"><div><div class="mini">New US data centers since 2022</div><div class="picto small">${['#E4432E', '#E4432E', '#4C82D4'].map((c, i) => `<i style="--i:${i}"><svg viewBox="0 0 16 20" class="ic"><path d="M8 1S1.5 9 1.5 13a6.5 6.5 0 0 0 13 0C14.5 9 8 1 8 1z" fill="${c}"/></svg></i>`).join('')}</div>
-    <div class="legend"><b style="color:#E4432E">2 of 3</b> are in places already short of water</div></div></div>`;
+  return `<div class="mini">New US data centers since 2022</div>
+    <div class="wstack hundred" role="img" aria-label="About 2 in 3 new US data centers are in places already short of water.">
+      <i class="dry" style="width:66.7%"><b>2 in 3</b></i><i class="ok" style="width:33.3%"><b>1 in 3</b></i></div>
+    <div class="stackLab"><div><i class="sw dry"></i>in places already short of water</div><div class="r"><i class="sw ok"></i>elsewhere</div></div>`;
 }
 
 /* ---------- Q4: the town ---------- */
@@ -83,10 +93,11 @@ export function town() {
 
 /* ---------- Q4: biggest AI data centers (1 icon = 50,000 homes) ---------- */
 export function rank() {
-  const rows = [['xAI Colossus 2', 'Memphis, TN', 1246], ['Amazon Rainier', 'New Carlisle, IN', 1037], ['OpenAI Stargate', 'Abilene, TX', 824], ['Microsoft Fairwater', 'Atlanta, GA', 636], ['Microsoft Fairwater', 'Wisconsin, planned 2028', 2263]];
-  return rows.map(([n, w, mw]) => { const homes = mw * 812;
-    return `<div class="prow"><div class="plab"><b>${n}</b><span>${w}</span></div><div class="rk">${grid(Math.round(homes / 100000), ICON.house(w.includes('planned') ? '#9AA9C8' : '#14275E'), 'tiny')}<b>${homes >= 1e6 ? (homes / 1e6).toFixed(1) + 'M' : fmt(homes / 1000) + 'k'} homes</b></div></div>`; }).join('') +
-    `<div class="legend">${ICON.house()} = 100,000 US homes</div>`;
+  const rows = [['xAI Colossus 2', 'Memphis, TN', 1246], ['Amazon Rainier', 'New Carlisle, IN', 1037], ['OpenAI Stargate', 'Abilene, TX', 824], ['Microsoft Fairwater', 'Atlanta, GA', 636], ['Microsoft Fairwater', 'Wisconsin, planned 2028', 2263, true]];
+  const top = 2263 * 812, lab = h => h >= 1e6 ? (h / 1e6).toFixed(1) + 'M' : fmt(h / 1000) + 'k';
+  return `<div class="mini">US homes with the same yearly electricity</div><div class="rbars">` + rows.map(([n, w, mw, plan]) => { const h = mw * 812;
+    return `${plan ? '<div class="rsep">Planned</div>' : ''}<div class="rrow ${plan ? 'plan' : ''}"><div class="plab"><b>${n}</b><span>${w}</span></div>
+      <div class="rtrack"><i style="width:${(h / top * 100).toFixed(1)}%"></i><b>${lab(h)}</b></div></div>`; }).join('') + `</div>`;
 }
 
 /* ---------- bottle rain for the world chapter ---------- */
@@ -146,7 +157,7 @@ export function line() {
     <path d="${d}" class="ln" pathLength="1"/>
     ${pts.map(([yr, v], i) => `<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${i === 4 ? 6 : 4.5}" class="ln-pt ${i === 4 ? 'last' : ''}" style="--i:${i}"/><text x="${X(i)}" y="188" class="ln-yr">${yr}</text>`).join('')}
     <text x="${X(0)}" y="${Y(6900) - 12}" class="ln-val">6,900</text>
-    <text x="${X(4) - 4}" y="${Y(16500) - 12}" class="ln-val end">16,500</text>
+    <text x="${X(4) - 4}" y="${Y(16500) - 12}" class="ln-val end">16,500, highest yet</text>
     <text x="${X(2)}" y="${Y(16500) + 4}" class="ln-note">×2.4 in 4 years</text>
   </svg>
   <div class="legend">Water Google used each year, in Olympic swimming pools</div>`;

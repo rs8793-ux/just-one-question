@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import * as viz from './viz.js?v=20';
+import * as viz from './viz.js?v=22';
 import { ic, fillIcons } from './icons.js?v=1';
 
 /* =========================================================
