@@ -136,10 +136,11 @@ export function flow() {
 /* ---------- line graph: Google's water use per year, in Olympic pools (2026 Environmental Report; 1 pool = 2,500 m³) ---------- */
 export function line() {
   const pts = [[2021, 6900], [2022, 8400], [2023, 9600], [2024, 12300], [2025, 16500]];
-  const X = i => 48 + i * 78, Y = v => 22 + 140 * (1 - v / 18000);
+  const X = i => 66 + i * 74, Y = v => 32 + 130 * (1 - v / 18000);
   const d = pts.map(([, v], i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v).toFixed(1)}`).join('');
-  const grid = [0, 6000, 12000, 18000].map(g => `<line x1="48" x2="372" y1="${Y(g)}" y2="${Y(g)}" class="ln-grid"/><text x="40" y="${Y(g) + 4}" class="ln-ax">${g ? fmt(g) : '0'}</text>`).join('');
+  const grid = [0, 6000, 12000, 18000].map(g => `<line x1="66" x2="372" y1="${Y(g)}" y2="${Y(g)}" class="ln-grid"/><text x="58" y="${Y(g) + 4}" class="ln-ax">${g ? fmt(g) : '0'}</text>`).join('');
   return `<svg class="linechart" viewBox="0 0 390 196" role="img" aria-label="Google's water use rose from about 6,900 Olympic pools in 2021 to about 16,500 in 2025.">
+    <text x="0" y="11" class="ln-ax ln-unit">Olympic pools</text>
     ${grid}
     <path d="${d}L${X(4)} ${Y(0)}L${X(0)} ${Y(0)}Z" class="ln-area"/>
     <path d="${d}" class="ln" pathLength="1"/>

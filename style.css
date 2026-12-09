@@ -489,3 +489,9 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
   .left.low.side .plab span{font-size:15px}
   .left.low.side .legend{font-size:15px}
 }
+
+.ln-unit{text-anchor:start;font-weight:700}
+
+/* sources: each one links to the original */
+.cites .srclink{color:#1E4C96;font-weight:700;text-decoration:underline;text-decoration-color:rgba(238,122,69,.6);text-underline-offset:3px;white-space:nowrap}
+.cites .srclink:hover{color:#EE7A45}
