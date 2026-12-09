@@ -539,3 +539,6 @@ html{scrollbar-width:thin;scrollbar-color:rgba(20,39,94,.28) transparent}
 
 /* phones: wide story panels fit the screen too */
 @media (max-width:820px){.left.wide{width:auto;max-height:48vh;overflow:auto}}
+
+/* globe page: the line graph card is larger so the chart reads from a distance */
+@media (min-width:821px){.left.low.side:has(#vLine){width:min(580px,40vw)}}

@@ -156,7 +156,7 @@ export function line() {
     ${pts.map(([yr, v], i) => `<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${i === 4 ? 6 : 4.5}" class="ln-pt ${i === 4 ? 'last' : ''}" style="--i:${i}"/><text x="${X(i)}" y="188" class="ln-yr">${yr}</text>`).join('')}
     <text x="${X(0)}" y="${Y(6900) - 12}" class="ln-val">6,900</text>
     <text x="${X(4) - 4}" y="${Y(16500) - 12}" class="ln-val end">16,500, highest yet</text>
-    <text x="${X(2)}" y="${Y(16500) + 4}" class="ln-note">×2.4 in 4 years</text>
+    <text x="${(X(1) + X(2)) / 2}" y="${Y(14000)}" class="ln-note">×2.4 in 4 years</text>
   </svg>
   <div class="legend">Water Google used each year, in Olympic swimming pools</div>`;
 }
